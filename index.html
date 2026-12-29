@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mahtab Mahdi Nihal</title>
-<meta name="claude:search" content="Personal portfolio website of a mechanical engineering student. The page colour heats up like welded steel while scrolling, and a chassis line drawing turns into a photo of the real frame. Has projects with photos, a Braille name writer, education, CV links, a WhatsApp button, a filterable experience list, results and contact links.">
+<meta name="claude:search" content="Personal portfolio website of a mechanical engineering student. The page colour heats up like welded steel while scrolling, and a chassis line drawing turns into a photo of the real frame. Has short project cards with photos that open for details, a Braille name writer, education, CV links, a WhatsApp button, a filterable experience list, results and contact links.">
 <meta name="description" content="Mahtab Mahdi Nihal, mechanical engineering student at IUT. Race-car chassis design, vehicle dynamics, morphing-wing UAV, composites research and robotics.">
 <meta property="og:title" content="Mahtab Mahdi Nihal, mechanical engineer">
 <meta property="og:description" content="Race-car chassis design, vehicle dynamics, morphing-wing UAV, composites research and robotics.">
@@ -50,8 +50,24 @@ nav a{text-decoration:none;font-weight:600;padding:10px 0}
 nav a:hover{text-decoration:underline;text-decoration-thickness:3px}
 h1{font-size:min(7.3vw,101px);white-space:nowrap}
 .stage{flex:1;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px 48px;align-items:center;padding-block:20px}
-.say p{font-size:19px;line-height:1.5;margin-bottom:26px;max-width:36ch}
-.say .want{font-weight:700;margin-top:-10px}
+.say p{font-size:21px;line-height:1.5;margin-bottom:24px;max-width:30ch}
+.say .me{margin-bottom:18px}
+.me{width:128px}
+.me img{transform:scale(1.9);transform-origin:50% 44%}
+.me:hover img{transform:scale(2)}
+details>summary{list-style:none;cursor:pointer}
+details>summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:28px;font-weight:500;line-height:1}
+details[open]>summary::after{content:"−"}
+details[open]>:not(summary){animation:open .35s ease-out}
+@keyframes open{from{opacity:0;transform:translateY(-8px)}}
+.more{margin-top:18px}
+.more>summary{display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:0 16px;border:2px solid currentColor;font-weight:700}
+.more>summary+*{margin-top:16px}
+.fold>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 20px;align-items:center;min-height:44px}
+.fold>summary::after{grid-column:2;grid-row:1/span 2}
+.fold>summary:hover h3,.more>summary:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.say .want{font-weight:700;font-size:17px;margin-top:-12px}
 #wa{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:6;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 20px 0 16px;border-radius:26px;background:#17181c;color:#fff;font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 4px 18px #0006}
 #wa:hover{background:#fff;color:#17181c}
 #wa.off{visibility:hidden}
@@ -88,21 +104,22 @@ figure{margin:0}
 <h1>Mahtab Mahdi <span>Nihal</span></h1>
 <div class="stage">
 <div class="say">
-<p>Mechanical engineering student at IUT, graduating in 2027. I design race-car chassis, take them through manufacture, and now manage the Formula IUT project.</p>
-<p class="want">Looking for automotive engineering and management trainee roles.</p>
+<button class="pic me" style="--r:1/1"><img src="img/nihal.jpg" alt="Portrait of Mahtab Mahdi Nihal"></button>
+<p>I design race-car chassis and get them built.</p>
+<p class="want">Graduating 2027. Looking for automotive engineering and management trainee roles.</p>
 <div class="go"><a class="btn main" href="cv.html#engineering">Engineering CV</a><a class="btn main" href="cv.html#corporate">Corporate CV</a><a class="btn" href="https://www.linkedin.com/in/mahtabmahdi">LinkedIn</a><a class="btn" href="https://wa.me/8801788130944">WhatsApp</a></div>
 </div>
 <figure>
 <div class="steel" id="steel"><img src="img/frame.jpg" alt="The welded steel space frame of Car 79 on the build table, with the flag of Bangladesh on the wall behind it">
 <svg viewBox="0 121 1046 520" aria-hidden="true"><defs><radialGradient id="tint"><stop offset="0" stop-color="#fff0c2"/><stop offset=".25" stop-color="#f0b13c"/><stop offset=".5" stop-color="#e8694a"/><stop offset=".76" stop-color="#9a55c8"/><stop offset="1" stop-color="#9a55c8" stop-opacity="0"/></radialGradient><mask id="on" maskUnits="userSpaceOnUse" x="0" y="100" width="1046" height="560"><use href="#tubes"/></mask></defs><g id="tubes" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"></g><g mask="url(#on)"><g id="heat" fill="url(#tint)"></g></g></svg><i></i></div>
-<figcaption class="cap">Traced from the real Car 79 frame. Scroll to turn the drawing into steel.</figcaption>
+<figcaption class="cap">Scroll to turn the drawing into steel.</figcaption>
 </figure>
 </div>
 <dl class="nums">
-<div><dt>Finished mass of the steel frame</dt><dd>45.7 <small>kg</small></dd></div>
-<div><dt>Torsional stiffness in the physical test, within 5.5% of simulation</dt><dd>1,448 <small>Nm/deg</small></dd></div>
-<div><dt>Side-impact safety factor, against a target of 1.2</dt><dd>2.8</dd></div>
-<div><dt>Inspection stickers at Formula Student China 2026, up from 3 in 2025</dt><dd>8 <small>of 10</small></dd></div>
+<div><dt>Finished steel frame</dt><dd>45.7 <small>kg</small></dd></div>
+<div><dt>Torsional stiffness, tested</dt><dd>1,448 <small>Nm/deg</small></dd></div>
+<div><dt>Side-impact safety factor</dt><dd>2.8</dd></div>
+<div><dt>Inspection stickers, China 2026</dt><dd>8 <small>of 10</small></dd></div>
 </dl>
 </div></div></header>
 
@@ -129,22 +146,23 @@ figure{margin:0}
 </style>
 <section class="band" id="work" data-bg="#5e2c8a"><div class="wrap">
 <h2>Selected work</h2>
-<article class="pj"><div><h3>Space-frame chassis for Car 79</h3><p class="for">Formula Student China 2026</p><p>Designed, analysed and built as Senior Executive for Chassis, Ergonomics and Safety.</p>
+<article class="pj"><div><h3>Space-frame chassis for Car 79</h3><p class="for">Formula Student China 2026</p><p>A 45.7 kg steel frame, taken from CAD to welded car.</p><details class="more"><summary>Details</summary><p>Designed, analysed and built as Senior Executive for Chassis, Ergonomics and Safety. The torsion test came within 5.5% of simulation, and the side-impact safety factor of 2.8 beat a target of 1.2.</p>
 <ul>
 <li>FEA showed stress hotspots at the front wishbone nodes. Gussets and thicker tubing added 7.8% stiffness for 1.15 kg.</li>
 <li>TIG-welded in six weeks on a jig designed in SolidWorks and laser-cut from 6 mm plywood.</li>
 <li>Fixed seat with adjustable pedals, checked with a physical mockup and timed egress trials.</li>
 <li>Led a sub-team of six juniors through the 2025–26 season.</li>
-</ul></div>
+<li>The car earned 8 of 10 inspection stickers, up from 3 in 2025.</li>
+</ul></details></div>
 <div class="side"><button class="pic" style="--r:993/783"><img src="img/cad.jpg" loading="lazy" alt="CAD views of the frame: front, side, top and isometric"></button></div></article>
-<article class="pj flip"><div><h3>Suspension prototyping and simulation</h3><p class="for">Formula IUT, two cars</p><p>3D-printed the 2026 car's prototypes to check fit before machining, helped with CNC manufacture and worked through my own hardpoint iteration. Ran the previous car's suspension simulation in MSC Adams.</p></div>
+<article class="pj flip"><div><h3>Suspension prototyping and simulation</h3><p class="for">Formula IUT, two cars</p><p>3D-printed prototypes, CNC parts and Adams simulation.</p><details class="more"><summary>Details</summary><p>3D-printed the 2026 car's prototypes to check fit before machining, helped with CNC manufacture and worked through my own hardpoint iteration. Ran the previous car's suspension simulation in MSC Adams.</p></details></div>
 <div class="side"><button class="pic" style="--r:1280/389"><img src="img/suspension.jpg" loading="lazy" alt="The 2026 car's uprights, wheel hub and control arms, a team design"></button></div></article>
-<article class="pj"><div><h3>Sim racing engineering</h3><p class="for">Formula IUT, FSUK Sim Racing Series 2025–26</p><p>Founding member and Lead Race Engineer. For the Engineering Challenge, the team diagnosed a flawed car setup and improved its pace by 4 seconds. We finished 9th in the world on our first entry.</p></div>
+<article class="pj"><div><h3>Sim racing engineering</h3><p class="for">Formula IUT, FSUK Sim Racing Series 2025–26</p><p>9th in the world on our first entry.</p><details class="more"><summary>Details</summary><p>Founding member and Lead Race Engineer. For the Engineering Challenge, the team diagnosed a flawed car setup and improved its pace by 4 seconds. We finished 9th in the world on our first entry.</p></details></div>
 <div class="side"><svg class="trace" viewBox="0 0 600 260" aria-hidden="true"><path pathLength="1" stroke="#f0b13c" stroke-width="9" d="M8 90c44-44 92-54 128-54 18 0 22 158 42 158 30 0 46-128 94-138 27-6 30 108 51 108 27 0 36-90 78-108 36-15 42 168 66 168 30 0 39-134 125-168"/><path pathLength="1" stroke-width="4" d="M8 126c44-42 90-51 122-51 21 0 30 156 51 156 33 0 51-126 94-135 27-6 33 108 54 108 30 0 42-90 81-105 36-15 45 147 69 147 30 0 39-111 113-138"/></svg></div></article>
-<article class="pj flip"><div><h3>SenseDot Braille writing pen</h3><p class="for">With Fahim Mohammad Tanim Siddique</p><p>A pen that makes writing Braille 4 times faster and costs 6 times less than the alternatives. World finalist at Cezerifest 2024 in Ankara.</p>
+<article class="pj flip"><div><h3>SenseDot Braille writing pen</h3><p class="for">With Fahim Mohammad Tanim Siddique</p><p>Writes Braille 4 times faster, at a sixth of the cost.</p><details class="more"><summary>Details</summary><p>A pen that makes writing Braille 4 times faster and costs 6 times less than the alternatives. World finalist at Cezerifest 2024 in Ankara.</p></details>
 <div class="brl"><label for="brl">See your name in Braille</label><input id="brl" type="text" maxlength="14" value="Nihal" autocomplete="off" spellcheck="false"><div id="cells" role="img" aria-label="Braille"></div></div></div>
 <div class="side" style="width:100%;max-width:460px"><button class="pic" style="--r:960/1280"><img src="img/cezerifest.jpg" loading="lazy" alt="Holding the certificate at the Cezerifest final in Ankara, Turkey"></button></div></article>
-<article class="pj"><div><h3>Mars rover</h3><p class="for">Team Conception Engineering, Mars Base Challenge 2025</p><p>CAD, component selection and power analysis for a rover built for sample collection, subsurface analysis and environmental monitoring. We placed 4th.</p></div>
+<article class="pj"><div><h3>Mars rover</h3><p class="for">Team Conception Engineering, Mars Base Challenge 2025</p><p>4th place. I did the CAD, components and power analysis.</p><details class="more"><summary>Details</summary><p>CAD, component selection and power analysis for a rover built for sample collection, subsurface analysis and environmental monitoring. We placed 4th.</p></details></div>
 <div class="side pics" style="grid-template-columns:1.777fr 1.347fr"><button class="pic" style="--r:590/332"><img src="img/rover.jpg" loading="lazy" alt="Labelled rover design with robotic arm, drill and mesh wheels"></button><button class="pic" style="--r:590/438"><img src="img/tracked.jpg" loading="lazy" alt="Render of a tracked rover"></button></div></article>
 </div></section>
 
@@ -152,9 +170,11 @@ figure{margin:0}
 .uni{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:4px 32px;padding-bottom:22px;border-bottom:3px solid currentColor}
 .uni h3{font-size:clamp(24px,3.2vw,40px);font-stretch:118%;font-weight:750;letter-spacing:-.025em;line-height:1.08;margin-bottom:6px}
 .parts{margin:0 0 48px}
-.parts>div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:8px 40px;padding:32px 0;border-bottom:1.5px solid currentColor}
+.parts>div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:8px 40px;padding:20px 0;border-bottom:1.5px solid currentColor}
 .parts dt{font-weight:800;font-stretch:122%;font-size:clamp(22px,2.2vw,30px);line-height:1.1;letter-spacing:-.03em}
 .parts dd{margin:0}
+.parts dd h3{font-size:clamp(20px,2vw,25px)}
+.parts dt,.job time{padding-top:9px}
 .parts dd p{margin-top:4px}
 .parts .pics{margin-top:22px}
 .course{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
@@ -166,25 +186,26 @@ figure{margin:0}
 <h2>Education</h2>
 <div class="uni"><div><h3>Islamic University of Technology (IUT)</h3><p>BSc in Mechanical Engineering</p></div><p>Jul 2023 – May 2027</p></div>
 <dl class="parts">
-<div><dt>Capstone</dt><dd><h3>Morphing-wing UAV</h3><p>An aircraft whose wing changes shape instead of relying on hinged flaps. The first stage is a 3D-printed demo wing with a servo-driven morphing trailing edge, controlled by an Arduino Nano. The next stage applies the wing to a flying UAV.</p></dd></div>
-<div><dt>Research</dt><dd><h3>Bend–twist coupled composites with physics-informed neural networks</h3><p>Asymmetric [+θ/−θ/+θ] glass/epoxy laminates at fibre angles of 15° to 60°, made by wet layup. Three-point bending and impact-hammer tests are paired with a PINN model that predicts coupled static and dynamic behaviour, for aerospace and wind-energy use.</p></dd></div>
-<div><dt>Project work</dt><dd><h3>Medical Assistant Bot</h3><p>Embedded-systems team project, 1st runner-up in the CezeriLab Project Competition 2025, run by IUT's Mechanical and Production Engineering department.</p><h3 style="margin-top:18px">Competition robots</h3><p>A line follower (Luna), a soccer bot and a remote-controlled bot. They have competed at CUET, IUT AUTOMECH, IUT Esonance and NRC.</p>
+<div><dt>Capstone</dt><dd><details class="fold"><summary><h3>Morphing-wing UAV</h3></summary><p>An aircraft whose wing changes shape instead of relying on hinged flaps. The first stage is a 3D-printed demo wing with a servo-driven morphing trailing edge, controlled by an Arduino Nano. The next stage applies the wing to a flying UAV.</p></details></dd></div>
+<div><dt>Research</dt><dd><details class="fold"><summary><h3>Bend–twist coupled composites with physics-informed neural networks</h3></summary><p>Asymmetric [+θ/−θ/+θ] glass/epoxy laminates at fibre angles of 15° to 60°, made by wet layup. Three-point bending and impact-hammer tests are paired with a PINN model that predicts coupled static and dynamic behaviour, for aerospace and wind-energy use.</p></details></dd></div>
+<div><dt>Project work</dt><dd><details class="fold"><summary><h3>Medical Assistant Bot</h3></summary><p>Embedded-systems team project, 1st runner-up in the CezeriLab Project Competition 2025, run by IUT's Mechanical and Production Engineering department.</p></details><details class="fold"><summary><h3>Competition robots</h3></summary><p>A line follower (Luna), a soccer bot and a remote-controlled bot. They have competed at CUET, IUT AUTOMECH, IUT Esonance and NRC.</p></details>
 <div class="pics" style="grid-template-columns:1.333fr .636fr"><button class="pic" style="--r:720/540"><img src="img/medbot.jpg" loading="lazy" alt="The Medical Assistant Bot team with the 1st runner-up board at IUT"></button><button class="pic" style="--r:475/747"><img src="img/luna.jpg" loading="lazy" alt="Holding Luna, the line follower robot, at Esonance, IUT"></button></div></dd></div>
 <div><dt>Coursework</dt><dd><ul class="course"><li>Machine Design</li><li>Control Systems</li><li>Automobile Engineering</li><li>Refrigeration and Air Conditioning</li><li>Industrial Management</li></ul></dd></div>
-<div><dt>Industrial attachment</dt><dd><h3>Chittagong Urea Fertilizer Limited (CUFL), BCIC</h3><p>Plant training at a BCIC fertilizer company, September to October 2026.</p><div class="pics" style="max-width:560px"><button class="pic" style="--r:1/1"><img src="img/cufl.jpg" loading="lazy" alt="At the CUFL plant, with process columns behind"></button></div></dd></div>
+<div><dt>Industrial attachment</dt><dd><details class="fold"><summary><h3>Chittagong Urea Fertilizer Limited (CUFL), BCIC</h3></summary><p>Plant training at a BCIC fertilizer company, September to October 2026.</p></details><div class="pics" style="max-width:560px"><button class="pic" style="--r:1/1"><img src="img/cufl.jpg" loading="lazy" alt="At the CUFL plant, with process columns behind"></button></div></dd></div>
 </dl>
 <div class="sch"><div><h3>St. Joseph Higher Secondary School, Dhaka</h3><p>HSC, 2020 – 2022</p></div><div><h3>Cantonment Public School and College, Rangpur</h3><p>SSC, 2010 – 2020</p></div></div>
 </div></section>
 
 <style>
-.led{margin-bottom:clamp(36px,5vw,72px)}
+.led{margin-bottom:clamp(28px,4vw,52px)}
+.roles{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:clamp(28px,4vw,52px)}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 32px;margin-bottom:clamp(28px,4vw,56px)}
 .head h2{margin:0}
 .seg{display:flex;flex-wrap:wrap;gap:8px}
 .seg button{border:2px solid currentColor;background:none;color:inherit;font:700 15px Archivo,Arial,sans-serif;min-height:46px;padding:0 16px;cursor:pointer}
 .seg button:hover{background:#ffffff55}
 .seg button[aria-pressed=true]{background:#17181c;border-color:#17181c;color:#fff}
-.job{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:4px 40px;padding:24px 0;border-top:1.5px solid currentColor}
+.job{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:4px 40px;padding:14px 0;border-top:1.5px solid currentColor}
 .job[hidden]{display:none}
 .job time{font-weight:650;font-stretch:112%}
 .job h3{font-size:clamp(22px,2.3vw,30px);font-stretch:118%;font-weight:750;letter-spacing:-.025em}
@@ -194,18 +215,19 @@ figure{margin:0}
 <section class="band" id="experience" data-bg="#f0b13c"><div class="wrap">
 <div class="head"><h2>Experience</h2><div class="seg" role="group" aria-label="Filter experience"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="e" aria-pressed="false">Engineering</button><button type="button" data-f="m" aria-pressed="false">Leadership</button></div></div>
 <dl class="nums led">
-<div><dt>Juniors led through chassis design and manufacture</dt><dd>6</dd></div>
-<div><dt>Teams at the IMechE Grand Prix, an event of over 200 people I helped organise</dt><dd>40</dd></div>
-<div><dt>Students across 3 institutions on the Biddyaa course platform, which I led as CTO</dt><dd>500+</dd></div>
-<div><dt>Costs cut on that platform</dt><dd>30%</dd></div>
+<div><dt>Juniors led</dt><dd>6</dd></div>
+<div><dt>Teams at an event I helped run</dt><dd>40</dd></div>
+<div><dt>Students on our course platform</dt><dd>500+</dd></div>
+<div><dt>Platform costs cut</dt><dd>30%</dd></div>
 </dl>
+<div class="pics roles"><button class="pic" style="--r:1/1"><img src="img/team.jpg" loading="lazy" alt="Formula IUT Team 26-27 poster: Mahtab Mahdi, Project Manager"></button><button class="pic" style="--r:1/1"><img src="img/committee.jpg" loading="lazy" alt="Executive Committee 2026-27 poster: Mahtab Mahdi, Vice Chairperson"></button><button class="pic" style="--r:1/1"><img src="img/imeche.jpg" loading="lazy" alt="IMechE IUT Student Chapter panel 2026-27 poster: Mahtab Mahdi Nihal, Director of Admin"></button></div>
 <div id="jobs">
-<div class="job" data-k="e m"><time>Nov 2026 – present</time><div><h3>Project Manager</h3><b>Formula IUT</b><p>Manage the timeline and workflow of the whole project, plus sponsorship, procurement, competition logistics and external communication. Building a system to track progress, member engagement and spending.</p></div></div>
-<div class="job" data-k="e"><time>Mar 2026 – present</time><div><h3>Founding Member and Lead Race Engineer, Sim Racing</h3><b>Formula IUT</b><p>Did the lap-time analysis in Excel and prepared the Engineering Challenge report for the FSUK series.</p></div></div>
-<div class="job" data-k="e m"><time>May 2025 – Nov 2026</time><div><h3>Senior Executive, Chassis, Ergonomics and Safety</h3><b>Formula IUT</b><p>Frame design, FEA validation and manufacture. Before that, Junior Executive for Vehicle Dynamics from April 2024, running Adams simulations and contributing to the engineering design report.</p></div></div>
-<div class="job" data-k="m"><time>Apr 2024 – present</time><div><h3>Student society leadership</h3><b>IUT</b><ul><li>Director of Admin, IMechE IUT Student Chapter</li><li>Joint Secretary, Technical Affairs, IUT Automobile Society, running its signature event AUTOMECH</li><li>Vice Chairperson, IEEE Robotics &amp; Automation Society IUT Student Branch Chapter, after 20 months as Technical Director</li></ul></div></div>
-<div class="job" data-k="e m"><time>Sep 2023 – Oct 2025</time><div><h3>Chief Technology Officer, part-time</h3><b>Biddyaa, EdTech startup</b><p>Led the technology and web design for a low-cost course platform.</p></div></div>
-<div class="job" data-k="e"><time>May 2021 – May 2025</time><div><h3>Earlier sim racing work</h3><b>Redline and McLaren Shadow</b><p>Race engineer for Redline, a team formed with friends, from 2023 to 2025. Data acquisition and lap-time simulation at McLaren Shadow from 2021 to 2022.</p></div></div>
+<div class="job" data-k="e m"><time>Nov 2026 – present</time><details class="fold"><summary><h3>Project Manager</h3><b>Formula IUT</b></summary><p>Manage the timeline and workflow of the whole project, plus sponsorship, procurement, competition logistics and external communication. Building a system to track progress, member engagement and spending.</p></details></div>
+<div class="job" data-k="e"><time>Mar 2026 – present</time><details class="fold"><summary><h3>Founding Member and Lead Race Engineer, Sim Racing</h3><b>Formula IUT</b></summary><p>Did the lap-time analysis in Excel and prepared the Engineering Challenge report for the FSUK series.</p></details></div>
+<div class="job" data-k="e m"><time>May 2025 – Nov 2026</time><details class="fold"><summary><h3>Senior Executive, Chassis, Ergonomics and Safety</h3><b>Formula IUT</b></summary><p>Frame design, FEA validation and manufacture. Before that, Junior Executive for Vehicle Dynamics from April 2024, running Adams simulations and contributing to the engineering design report.</p></details></div>
+<div class="job" data-k="m"><time>Apr 2024 – present</time><details class="fold"><summary><h3>Student society leadership</h3><b>IUT</b></summary><ul><li>Director of Admin, IMechE IUT Student Chapter; earlier helped organise the IMechE Grand Prix, with 40 teams and over 200 participants</li><li>Joint Secretary, Technical Affairs, IUT Automobile Society, running its signature event AUTOMECH</li><li>Vice Chairperson, IEEE Robotics &amp; Automation Society IUT Student Branch Chapter, after 20 months as Technical Director</li></ul></details></div>
+<div class="job" data-k="e m"><time>Sep 2023 – Oct 2025</time><details class="fold"><summary><h3>Chief Technology Officer, part-time</h3><b>Biddyaa, EdTech startup</b></summary><p>Led the technology and web design for a low-cost course platform. It served 500+ students across 3 institutions and cut costs by 30%.</p></details></div>
+<div class="job" data-k="e"><time>May 2021 – May 2025</time><details class="fold"><summary><h3>Earlier sim racing work</h3><b>Redline and McLaren Shadow</b></summary><p>Race engineer for Redline, a team formed with friends, from 2023 to 2025. Data acquisition and lap-time simulation at McLaren Shadow from 2021 to 2022.</p></details></div>
 </div>
 </div></section>
 
@@ -260,7 +282,7 @@ dialog button{border:2px solid #fff;background:none;color:#fff;font:700 15px Arc
 @media(max-width:760px){#contact .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="contact" data-bg="#2540a0"><div class="wrap">
-<div><h2>Contact</h2><p>Looking for automotive engineering and management trainee roles. Also open to internships and Formula Student collaborations.</p><div class="go" style="margin-top:26px"><a class="btn main" href="https://wa.me/8801788130944">Message on WhatsApp</a><a class="btn" href="cv.html#engineering">Engineering CV</a><a class="btn" href="cv.html#corporate">Corporate CV</a></div></div>
+<div><h2>Contact</h2><p>Looking for automotive engineering and management trainee roles.</p><div class="go" style="margin-top:26px"><a class="btn main" href="https://wa.me/8801788130944">WhatsApp</a><a class="btn main" href="mailto:mahdimahtab04@gmail.com">Email</a><a class="btn main" href="https://www.linkedin.com/in/mahtabmahdi">LinkedIn</a><a class="btn" href="cv.html#engineering">Engineering CV</a><a class="btn" href="cv.html#corporate">Corporate CV</a></div></div>
 <dl>
 <div><dt>Email</dt><dd><a href="mailto:mahdimahtab04@gmail.com">mahdimahtab04@gmail.com</a></dd></div>
 <div><dt>University email</dt><dd><a href="mailto:mahdinihal@iut-dhaka.edu">mahdinihal@iut-dhaka.edu</a></dd></div>
@@ -298,7 +320,7 @@ const paint=()=>{ask=0;const h=innerHeight,y=h*.5;let i=0;
  const run=getComputedStyle(pin).position==="sticky"?(hero.offsetHeight-h)*.8:280,p=clamp((scrollY-10)/run);
  steel.style.setProperty("--p",p);steel.classList.toggle("on",p>0&&p<1)};
 const queue=()=>{if(!ask)ask=requestAnimationFrame(paint)};
-addEventListener("scroll",queue,{passive:true});addEventListener("resize",queue);paint();
+addEventListener("scroll",queue,{passive:true});addEventListener("resize",queue);document.addEventListener("toggle",queue,true);paint();
 
 const see=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");see.unobserve(e.target)}}),{threshold:.2});
 all(".pic,.trace").forEach(e=>see.observe(e));
