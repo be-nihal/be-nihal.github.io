@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mahtab Mahdi Nihal</title>
-<meta name="claude:search" content="Personal portfolio website of a mechanical engineering student. The page colour heats up like welded steel while scrolling, and a chassis line drawing turns into a photo of the real frame. Has short project cards with photos that open for details, a Braille name writer, education, CV links, a WhatsApp button, a filterable experience list, results and contact links.">
-<meta name="description" content="Mahtab Mahdi Nihal, mechanical engineering student at IUT. Race-car chassis design, vehicle dynamics, morphing-wing UAV, composites research and robotics.">
-<meta property="og:title" content="Mahtab Mahdi Nihal, mechanical engineer">
-<meta property="og:description" content="Race-car chassis design, vehicle dynamics, morphing-wing UAV, composites research and robotics.">
+<meta name="claude:search" content="Personal portfolio website of a mechanical engineering student. Shows research, engineering, robotics, invention and leadership as picture tiles, skills that open for detail, projects with photos, a Braille name writer, education, a filterable experience list, results and contact links. The page colour heats up like welded steel while scrolling.">
+<meta name="description" content="Mahtab Mahdi Nihal, mechanical engineering student at IUT. Composites research, engineering design, robotics, software and team leadership.">
+<meta property="og:title" content="Mahtab Mahdi Nihal, engineer, researcher and team leader">
+<meta property="og:description" content="Composites research, engineering design, robotics, software and team leadership.">
 <meta property="og:image" content="https://be-nihal.github.io/img/frame.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
@@ -42,9 +42,17 @@ ul{margin:0;padding-left:20px}
 <div id="gauge" aria-hidden="true"></div>
 
 <style>
-.hero{height:210svh}
-.pin{position:sticky;top:0;min-height:100svh;display:flex;flex-direction:column;padding:0 max(5vw,16px) 28px}
+.pin{min-height:100svh;display:flex;flex-direction:column;padding:0 max(5vw,16px) 28px}
 .pin .wrap{width:100%;flex:1;display:flex;flex-direction:column}
+.mos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(128px,28svh,280px);gap:10px}
+.t{position:relative;display:block;overflow:hidden;grid-column:span 2;color:#17181c;text-decoration:none;animation:wipe .8s cubic-bezier(.2,.7,.2,1) backwards}
+.t.w{grid-column:span 3}
+.t:nth-child(2){animation-delay:.12s}.t:nth-child(3){animation-delay:.24s}.t:nth-child(4){animation-delay:.36s}.t:nth-child(5){animation-delay:.48s}
+.t img,.t svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1));transform-origin:50% var(--y,50%);transition:transform .5s}
+.t:hover img,.t:hover svg{transform:scale(calc(var(--z,1)*1.06))}
+.t b{position:absolute;left:0;bottom:0;background:#fff;padding:7px 14px;font-size:clamp(13px,1.35vw,17px);font-weight:750;font-stretch:112%;line-height:1.2}
+.t:hover b{background:var(--straw)}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 28px;padding:16px 0 8px}
 nav a{text-decoration:none;font-weight:600;padding:10px 0}
 nav a:hover{text-decoration:underline;text-decoration-thickness:3px}
@@ -94,36 +102,60 @@ figure{margin:0}
 .nums dd small{font-size:.38em;letter-spacing:0;font-weight:600;font-stretch:100%}
 .nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:8px}
 .nums dt{font-size:15px;line-height:1.35;max-width:28ch}
-@media(max-width:860px),(max-height:660px){.hero{height:auto}.pin{position:static;min-height:0}}
-@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.stage figure{order:-1}.nums{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:16px}}
-@media(max-width:640px){h1{font-size:10.7vw}h1 span{display:block}nav{justify-content:space-between;gap:0 12px}nav a{font-size:15px}}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.pin{min-height:0}.mos{grid-auto-rows:132px;gap:6px}.t b{padding:5px 9px}.nums{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:16px}}
+@media(max-width:640px){h1{font-size:10.7vw}h1 span{display:block}nav{justify-content:space-between;gap:0 8px}nav a{font-size:14px}}
 </style>
 <a id="wa" class="off" aria-label="Message on WhatsApp" href="https://wa.me/8801788130944"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.6-4.8A9 9 0 1 1 8 19.6z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>WhatsApp</a>
 <header class="hero" id="top" data-bg="#2540a0"><div class="pin"><div class="wrap">
-<nav aria-label="Main"><a href="#work">Work</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#results">Results</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Main"><a href="#work">Work</a><a href="research.html">Research</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
 <h1>Mahtab Mahdi <span>Nihal</span></h1>
 <div class="stage">
 <div class="say">
 <button class="pic me" style="--r:1/1"><img src="img/nihal.jpg" alt="Portrait of Mahtab Mahdi Nihal"></button>
-<p>I design race-car chassis and get them built.</p>
-<p class="want">Graduating 2027. Looking for automotive engineering and management trainee roles.</p>
-<div class="go"><a class="btn main" href="cv.html#engineering">Engineering CV</a><a class="btn main" href="cv.html#corporate">Corporate CV</a><a class="btn" href="https://www.linkedin.com/in/mahtabmahdi">LinkedIn</a><a class="btn" href="https://wa.me/8801788130944">WhatsApp</a></div>
+<p>Engineer, researcher and team leader.</p>
+<p class="want">Mechanical engineering, IUT, graduating 2027. Open to engineering, management trainee and research roles.</p>
+<div class="go"><a class="btn main" href="cv.html#engineering">Engineering CV</a><a class="btn main" href="cv.html#corporate">Corporate CV</a><a class="btn main" href="research.html">Research profile</a><a class="btn" href="https://www.linkedin.com/in/mahtabmahdi">LinkedIn</a><a class="btn" href="https://wa.me/8801788130944">WhatsApp</a></div>
 </div>
-<figure>
-<div class="steel" id="steel"><img src="img/frame.jpg" alt="The welded steel space frame of Car 79 on the build table, with the flag of Bangladesh on the wall behind it">
-<svg viewBox="0 121 1046 520" aria-hidden="true"><defs><radialGradient id="tint"><stop offset="0" stop-color="#fff0c2"/><stop offset=".25" stop-color="#f0b13c"/><stop offset=".5" stop-color="#e8694a"/><stop offset=".76" stop-color="#9a55c8"/><stop offset="1" stop-color="#9a55c8" stop-opacity="0"/></radialGradient><mask id="on" maskUnits="userSpaceOnUse" x="0" y="100" width="1046" height="560"><use href="#tubes"/></mask></defs><g id="tubes" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"></g><g mask="url(#on)"><g id="heat" fill="url(#tint)"></g></g></svg><i></i></div>
-<figcaption class="cap">Scroll to turn the drawing into steel.</figcaption>
-</figure>
+<div class="mos"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="pa" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><rect width="12" height="12" fill="#f0b13c"/><path d="M0 6h12" stroke="#17181c" stroke-width="2.4"/></pattern><pattern id="pb" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><rect width="12" height="12" fill="#fff0c2"/><path d="M0 6h12" stroke="#17181c" stroke-width="2.4"/></pattern><symbol id="ply" viewBox="0 0 380 236"><path fill="url(#pa)" d="M20 172 190 120 360 172 190 224z"/><path fill="url(#pb)" d="M20 118 190 66 360 118 190 170z"/><path fill="url(#pa)" d="M20 64 190 12 360 64 190 116z"/></symbol></defs></svg>
+<a class="t w" style="background:#e8694a;--z:.8;--y:30%" href="research.html"><svg aria-hidden="true"><use href="#ply"/></svg><b>Research</b></a>
+<a class="t w" style="--z:1.45" href="#chassis"><img src="img/frame.jpg" alt="Welded race-car frame"><b>Engineering</b></a>
+<a class="t" style="--z:2.25;--y:48%" href="#robots"><img src="img/luna.jpg" alt="Holding the line follower robot Luna"><b>Robotics</b></a>
+<a class="t" style="--z:1.9;--y:36%" href="#sensedot"><img src="img/cezerifest.jpg" alt="With the certificate at the Cezerifest final in Ankara"><b>Invention</b></a>
+<a class="t" style="--z:1.28;--y:96%" href="#experience"><img src="img/medbot.jpg" alt="The Medical Assistant Bot team with their award"><b>Leadership</b></a></div>
 </div>
 <dl class="nums">
-<div><dt>Finished steel frame</dt><dd>45.7 <small>kg</small></dd></div>
-<div><dt>Torsional stiffness, simulated</dt><dd>1,532 <small>Nm/deg</small></dd></div>
-<div><dt>Side-impact safety factor</dt><dd>2.8</dd></div>
-<div><dt>Inspection stickers, China 2026</dt><dd>8 <small>of 10</small></dd></div>
+<div><dt>In the world, FSUK sim racing</dt><dd>9th</dd></div>
+<div><dt>Cezerifest world final, Ankara</dt><dd>Top 10</dd></div>
+<div><dt>Students on a platform I led as CTO</dt><dd>500+</dd></div>
+<div><dt>Mars Base Challenge 2025, rover design</dt><dd>4th</dd></div>
 </dl>
 </div></div></header>
 
 <main>
+<style>
+.abl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 44px;align-items:start}
+.abl details{border-top:2px solid currentColor;padding:18px 0 26px}
+.abl h3{font-size:clamp(22px,2.1vw,29px);font-stretch:120%;font-weight:800;letter-spacing:-.03em;line-height:1.08}
+.abl summary span{grid-column:1;margin-top:8px}
+.abl ul{margin-top:14px}
+.abl li{margin-bottom:6px}
+.big{display:grid;gap:14px}
+.big b{font-size:clamp(64px,11vw,150px);font-weight:800;font-stretch:125%;letter-spacing:-.05em;line-height:.86}
+.big span{font-weight:650;font-size:19px}
+@media(max-width:900px){.abl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.abl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="skills" data-bg="#43308f"><div class="wrap">
+<h2>What I can do</h2>
+<div class="abl">
+<details class="fold"><summary><h3>Research</h3><span>Composites, physics-informed neural networks, lab testing.</span></summary><ul><li>Making and testing glass/epoxy laminates, and building a neural network that predicts how they bend and twist</li><li>Morphing-wing UAV as my capstone</li><li><a href="research.html">Research profile</a></li></ul></details>
+<details class="fold"><summary><h3>Leadership and operations</h3><span>Projects, procurement, sponsorship, events.</span></summary><ul><li>Project Manager of Formula IUT</li><li>Three student society posts, and one yearly event to run, AUTOMECH</li><li>Led a sub-team of six juniors</li><li>60% scholarship for the CSCA supply chain certification, ISCEA</li></ul></details>
+<details class="fold"><summary><h3>Software and data</h3><span>Python, MATLAB, C, C++, Excel, web.</span></summary><ul><li>Led the technology for an online course platform with 500+ students</li><li>Lap-time analysis in Excel for a world top-10 sim racing team</li></ul></details>
+<details class="fold"><summary><h3>Robotics and electronics</h3><span>Arduino, embedded systems, 3D printing.</span></summary><ul><li>Medical Assistant Bot, 1st runner-up at CezeriLab 2025</li><li>Line follower, soccer, RC and battle bots, entered at CUET, IUT and NRC events</li><li>National finalist, World Robotics Olympiad</li><li>20 months as Technical Director of IUT's IEEE Robotics &amp; Automation Society chapter</li></ul></details>
+<details class="fold"><summary><h3>Writing and design</h3><span>Reports, PowerPoint, Canva, Illustrator.</span></summary><ul><li>Champion, Tech Ink 2025 technical writing contest</li><li>Two articles in STEM Chronicles, and a year writing for Byangachi, an online science magazine</li><li>Prepared Formula IUT's engineering design report and the FSUK Engineering Challenge report</li><li>Bengali (native) and English</li></ul></details>
+<details class="fold"><summary><h3>Design and simulation</h3><span>SolidWorks, Ansys, Abaqus, MSC Adams.</span></summary><ul><li>Also Fusion 360, CATIA, LS-DYNA, OptimumG, Lotus Shark and MoTeC</li><li>DFM/DFA and Six Sigma</li><li>Race-car frame, suspension prototypes and a Mars rover</li></ul></details>
+</div>
+</div></section>
 <style>
 .pj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px 64px;align-items:center;padding-block:clamp(36px,5.5vw,84px);border-top:2px solid currentColor}
 .pj.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
@@ -146,25 +178,32 @@ figure{margin:0}
 </style>
 <section class="band" id="work" data-bg="#5e2c8a"><div class="wrap">
 <h2>Selected work</h2>
-<article class="pj"><div><h3>Space-frame chassis for Car 79</h3><p class="for">Formula Student China 2026</p><p>A 45.7 kg steel frame, taken from CAD to welded car.</p><details class="more"><summary>Details</summary><p>Designed, analysed and built as Senior Executive for Chassis, Ergonomics and Safety. Simulation gave a torsional stiffness of 1,532 Nm/deg and a side-impact safety factor of 2.8, against a target of 1.2.</p>
+<article class="pj"><div><h3>Composites that twist as they bend</h3><p class="for">Undergraduate research, IUT</p><p>Testing glass/epoxy laminates and building a neural network to predict them.</p><details class="more"><summary>Details</summary><p>Asymmetric [+θ/−θ/+θ] laminates at fibre angles of 15° to 60°, made by wet layup. Three-point bending and impact-hammer tests are paired with a physics-informed neural network, for aerospace and wind-energy use.</p></details>
+<div class="go" style="margin-top:14px"><a class="btn" href="research.html">Research profile</a></div></div>
+<div class="side"><svg viewBox="0 0 380 236" style="display:block;width:100%" role="img" aria-label="Illustration of three stacked plies with fibres at alternating angles"><use href="#ply"/></svg></div></article>
+<article class="pj flip" id="sensedot"><div><h3>SenseDot Braille writing pen</h3><p class="for">With Fahim Mohammad Tanim Siddique</p><p>Writes Braille 4 times faster, at a sixth of the cost.</p><details class="more"><summary>Details</summary><p>A pen that makes writing Braille 4 times faster and costs 6 times less than the alternatives. World finalist at Cezerifest 2024 in Ankara.</p></details>
+<div class="brl"><label for="brl">See your name in Braille</label><input id="brl" type="text" maxlength="14" value="Nihal" autocomplete="off" spellcheck="false"><div id="cells" role="img" aria-label="Braille"></div></div></div>
+<div class="side" style="width:100%;max-width:460px"><button class="pic" style="--r:960/1280"><img src="img/cezerifest.jpg" loading="lazy" alt="Holding the certificate at the Cezerifest final in Ankara, Turkey"></button></div></article>
+<article class="pj"><div><h3>Mars rover</h3><p class="for">Team Conception Engineering, Mars Base Challenge 2025</p><p>4th place. I did the CAD, components and power analysis.</p><details class="more"><summary>Details</summary><p>CAD, component selection and power analysis for a rover built for sample collection, subsurface analysis and environmental monitoring. We placed 4th.</p></details></div>
+<div class="side pics" style="grid-template-columns:1.777fr 1.347fr"><button class="pic" style="--r:590/332"><img src="img/rover.jpg" loading="lazy" alt="Labelled rover design with robotic arm, drill and mesh wheels"></button><button class="pic" style="--r:590/438"><img src="img/tracked.jpg" loading="lazy" alt="Render of a tracked rover"></button></div></article>
+<article class="pj flip"><div><h3>Online course platform</h3><p class="for">Biddyaa, EdTech startup, 2023–2025</p><p>I led the technology and web design as part-time CTO.</p><details class="more"><summary>Details</summary><p>A low-cost course platform used across 3 institutions, which cut costs by 30%.</p></details></div>
+<div class="side big"><b>500+</b><span>students across 3 institutions</span></div></article>
+<article class="pj" id="robots"><div><h3>Medical and competition robots</h3><p class="for">CezeriLab, CUET, AUTOMECH, Esonance, NRC</p><p>1st runner-up with our Medical Assistant Bot.</p><details class="more"><summary>Details</summary><p>The Medical Assistant Bot was an embedded-systems team project for the CezeriLab Project Competition 2025 at IUT. I have also built Luna, a line follower that keeps improving, a soccer bot and a remote-controlled bot.</p></details></div>
+<div class="side pics" style="grid-template-columns:1.333fr .636fr"><button class="pic" style="--r:720/540"><img src="img/medbot.jpg" loading="lazy" alt="The Medical Assistant Bot team with the 1st runner-up board at IUT"></button><button class="pic" style="--r:475/747"><img src="img/luna.jpg" loading="lazy" alt="Holding Luna, the line follower robot, at Esonance, IUT"></button></div></article>
+<article class="pj flip" id="chassis"><div><h3>Space-frame chassis for Car 79</h3><p class="for">Formula Student China 2026</p><p>A 45.7 kg steel frame, taken from CAD to welded car.</p><details class="more"><summary>Details</summary><p>Designed, analysed and built as Senior Executive for Chassis, Ergonomics and Safety. Simulation gave a torsional stiffness of 1,532 Nm/deg and a side-impact safety factor of 2.8, against a target of 1.2.</p>
 <ul>
 <li>FEA showed stress hotspots at the front wishbone nodes. Gussets and thicker tubing added 7.8% stiffness for 1.15 kg.</li>
 <li>TIG-welded in six weeks on a jig designed in SolidWorks and laser-cut from 6 mm plywood.</li>
 <li>Fixed seat with adjustable pedals, checked with a physical mockup and timed egress trials.</li>
 <li>Led a sub-team of six juniors through the 2025–26 season.</li>
 <li>The car earned 8 of 10 inspection stickers, up from 3 in 2025.</li>
-</ul></details>
+<li>Suspension: 3D-printed the prototypes, helped with CNC manufacture and ran the previous car's simulation in MSC Adams.</li>
+</ul><button class="pic" style="--r:1280/389"><img src="img/suspension.jpg" loading="lazy" alt="The 2026 car's uprights, wheel hub and control arms, a team design"></button></details>
 <div class="go" style="margin-top:14px"><a class="btn" href="chassis.html">Full chassis page</a></div></div>
-<div class="side"><button class="pic" style="--r:993/783"><img src="img/cad.jpg" loading="lazy" alt="CAD views of the frame: front, side, top and isometric"></button></div></article>
-<article class="pj flip"><div><h3>Suspension prototyping and simulation</h3><p class="for">Formula IUT, two cars</p><p>3D-printed prototypes, CNC parts and Adams simulation.</p><details class="more"><summary>Details</summary><p>3D-printed the 2026 car's prototypes to check fit before machining, helped with CNC manufacture and worked through my own hardpoint iteration. Ran the previous car's suspension simulation in MSC Adams.</p></details></div>
-<div class="side"><button class="pic" style="--r:1280/389"><img src="img/suspension.jpg" loading="lazy" alt="The 2026 car's uprights, wheel hub and control arms, a team design"></button></div></article>
+<div class="side"><div class="steel" id="steel"><img src="img/frame.jpg" alt="The welded steel space frame of Car 79 on the build table, with the flag of Bangladesh on the wall behind it">
+<svg viewBox="0 121 1046 520" aria-hidden="true"><defs><radialGradient id="tint"><stop offset="0" stop-color="#fff0c2"/><stop offset=".25" stop-color="#f0b13c"/><stop offset=".5" stop-color="#e8694a"/><stop offset=".76" stop-color="#9a55c8"/><stop offset="1" stop-color="#9a55c8" stop-opacity="0"/></radialGradient><mask id="on" maskUnits="userSpaceOnUse" x="0" y="100" width="1046" height="560"><use href="#tubes"/></mask></defs><g id="tubes" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"></g><g mask="url(#on)"><g id="heat" fill="url(#tint)"></g></g></svg><i></i></div><p class="cap">Traced from the real frame. It turns into steel as you scroll.</p></div></article>
 <article class="pj"><div><h3>Sim racing engineering</h3><p class="for">Formula IUT, FSUK Sim Racing Series 2025–26</p><p>9th in the world on our first entry.</p><details class="more"><summary>Details</summary><p>Founding member and Lead Race Engineer. For the Engineering Challenge, the team diagnosed a flawed car setup and improved its pace by 4 seconds. We finished 9th in the world on our first entry.</p></details></div>
 <div class="side"><svg class="trace" viewBox="0 0 600 260" aria-hidden="true"><path pathLength="1" stroke="#f0b13c" stroke-width="9" d="M8 90c44-44 92-54 128-54 18 0 22 158 42 158 30 0 46-128 94-138 27-6 30 108 51 108 27 0 36-90 78-108 36-15 42 168 66 168 30 0 39-134 125-168"/><path pathLength="1" stroke-width="4" d="M8 126c44-42 90-51 122-51 21 0 30 156 51 156 33 0 51-126 94-135 27-6 33 108 54 108 30 0 42-90 81-105 36-15 45 147 69 147 30 0 39-111 113-138"/></svg></div></article>
-<article class="pj flip"><div><h3>SenseDot Braille writing pen</h3><p class="for">With Fahim Mohammad Tanim Siddique</p><p>Writes Braille 4 times faster, at a sixth of the cost.</p><details class="more"><summary>Details</summary><p>A pen that makes writing Braille 4 times faster and costs 6 times less than the alternatives. World finalist at Cezerifest 2024 in Ankara.</p></details>
-<div class="brl"><label for="brl">See your name in Braille</label><input id="brl" type="text" maxlength="14" value="Nihal" autocomplete="off" spellcheck="false"><div id="cells" role="img" aria-label="Braille"></div></div></div>
-<div class="side" style="width:100%;max-width:460px"><button class="pic" style="--r:960/1280"><img src="img/cezerifest.jpg" loading="lazy" alt="Holding the certificate at the Cezerifest final in Ankara, Turkey"></button></div></article>
-<article class="pj"><div><h3>Mars rover</h3><p class="for">Team Conception Engineering, Mars Base Challenge 2025</p><p>4th place. I did the CAD, components and power analysis.</p><details class="more"><summary>Details</summary><p>CAD, component selection and power analysis for a rover built for sample collection, subsurface analysis and environmental monitoring. We placed 4th.</p></details></div>
-<div class="side pics" style="grid-template-columns:1.777fr 1.347fr"><button class="pic" style="--r:590/332"><img src="img/rover.jpg" loading="lazy" alt="Labelled rover design with robotic arm, drill and mesh wheels"></button><button class="pic" style="--r:590/438"><img src="img/tracked.jpg" loading="lazy" alt="Render of a tracked rover"></button></div></article>
 </div></section>
 
 <style>
@@ -189,8 +228,7 @@ figure{margin:0}
 <dl class="parts">
 <div><dt>Capstone</dt><dd><details class="fold"><summary><h3>Morphing-wing UAV</h3></summary><p>An aircraft whose wing changes shape instead of relying on hinged flaps. The first stage is a 3D-printed demo wing with a servo-driven morphing trailing edge, controlled by an Arduino Nano. The next stage applies the wing to a flying UAV.</p></details></dd></div>
 <div><dt>Research</dt><dd><details class="fold"><summary><h3>Bend–twist coupled composites with physics-informed neural networks</h3></summary><p>Asymmetric [+θ/−θ/+θ] glass/epoxy laminates at fibre angles of 15° to 60°, made by wet layup. Three-point bending and impact-hammer tests are paired with a PINN model that predicts coupled static and dynamic behaviour, for aerospace and wind-energy use.</p></details></dd></div>
-<div><dt>Project work</dt><dd><details class="fold"><summary><h3>Medical Assistant Bot</h3></summary><p>Embedded-systems team project, 1st runner-up in the CezeriLab Project Competition 2025, run by IUT's Mechanical and Production Engineering department.</p></details><details class="fold"><summary><h3>Competition robots</h3></summary><p>A line follower (Luna), a soccer bot and a remote-controlled bot. They have competed at CUET, IUT AUTOMECH, IUT Esonance and NRC.</p></details>
-<div class="pics" style="grid-template-columns:1.333fr .636fr"><button class="pic" style="--r:720/540"><img src="img/medbot.jpg" loading="lazy" alt="The Medical Assistant Bot team with the 1st runner-up board at IUT"></button><button class="pic" style="--r:475/747"><img src="img/luna.jpg" loading="lazy" alt="Holding Luna, the line follower robot, at Esonance, IUT"></button></div></dd></div>
+<div><dt>Project work</dt><dd><details class="fold"><summary><h3>Medical Assistant Bot</h3></summary><p>Embedded-systems team project, 1st runner-up in the CezeriLab Project Competition 2025, run by IUT's Mechanical and Production Engineering department.</p></details><details class="fold"><summary><h3>Competition robots</h3></summary><p>A line follower (Luna), a soccer bot and a remote-controlled bot. They have competed at CUET, IUT AUTOMECH, IUT Esonance and NRC.</p></details></dd></div>
 <div><dt>Coursework</dt><dd><ul class="course"><li>Machine Design</li><li>Control Systems</li><li>Automobile Engineering</li><li>Refrigeration and Air Conditioning</li><li>Industrial Management</li></ul></dd></div>
 <div><dt>Industrial attachment</dt><dd><details class="fold"><summary><h3>Chittagong Urea Fertilizer Limited (CUFL), BCIC</h3></summary><p>Plant training at a BCIC fertilizer company, September to October 2026.</p></details><div class="pics" style="max-width:560px"><button class="pic" style="--r:1/1"><img src="img/cufl.jpg" loading="lazy" alt="At the CUFL plant, with process columns behind"></button></div></dd></div>
 </dl>
@@ -253,15 +291,13 @@ figure{margin:0}
 <li><b>Champion</b><span>Tech Ink 2025<span>Technical writing, IEEE IUT</span></span></li>
 <li><b>Runner-up</b><span>SOFE 2025 Campus Heat<span>IMechE IUT Student Chapter</span></span></li>
 <li><b>3rd</b><span>AutoSculpt car part design<span>IUT Automobile Society, team Doc Hudson</span></span></li>
+<li><b>8 of 10</b><span>Formula Student China 2026<span>Inspection stickers, up from 3 in 2025</span></span></li>
+<li><b>Finalist</b><span>World Robotics Olympiad<span>National round</span></span></li>
+<li><b>National</b><span>Math and Junior Science Olympiads<span>National camp, 2020 and 2018</span></span></li>
+<li><b>2 articles</b><span>STEM Chronicles, 2024<span>ASME IUT Student Section</span></span></li>
 <li><b>60%</b><span>CSCA certification scholarship<span>ISCEA, supply chain analysis, 2025</span></span></li>
 </ul>
 <div class="pics"><button class="pic" style="--r:800/534"><img src="img/autosculpt.jpg" loading="lazy" alt="Receiving the AutoSculpt honourable mention certificate"></button><button class="pic" style="--r:1/1"><img src="img/sofe.jpg" loading="lazy" alt="SofE 2025 Intra IUT Heats runner-up poster: Mahtab Mahdi"></button></div>
-<div class="sk">
-<div><h3>CAD and FEA</h3><p>SolidWorks, Fusion 360, CATIA, Ansys, Abaqus, LS-DYNA</p></div>
-<div><h3>Vehicle dynamics and data</h3><p>MSC Adams, OptimumG, Lotus Shark, MoTeC, lap-time analysis in Excel</p></div>
-<div><h3>Code and prototyping</h3><p>Python, MATLAB, C, C++, Arduino, 3D printing, DFM/DFA</p></div>
-<div><h3>Management and reporting</h3><p>Procurement, sponsorship, planning, Six Sigma, PowerPoint, Excel, Canva, Adobe Illustrator</p></div>
-</div>
 </div></section>
 </main>
 
@@ -283,7 +319,7 @@ dialog button{border:2px solid #fff;background:none;color:#fff;font:700 15px Arc
 @media(max-width:760px){#contact .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="contact" data-bg="#2540a0"><div class="wrap">
-<div><h2>Contact</h2><p>Looking for automotive engineering and management trainee roles.</p><div class="go" style="margin-top:26px"><a class="btn main" href="https://wa.me/8801788130944">WhatsApp</a><a class="btn main" href="mailto:mahdimahtab04@gmail.com">Email</a><a class="btn main" href="https://www.linkedin.com/in/mahtabmahdi">LinkedIn</a><a class="btn" href="cv.html#engineering">Engineering CV</a><a class="btn" href="cv.html#corporate">Corporate CV</a></div></div>
+<div><h2>Contact</h2><p>Open to engineering, management trainee and research roles.</p><div class="go" style="margin-top:26px"><a class="btn main" href="https://wa.me/8801788130944">WhatsApp</a><a class="btn main" href="mailto:mahdimahtab04@gmail.com">Email</a><a class="btn main" href="https://www.linkedin.com/in/mahtabmahdi">LinkedIn</a><a class="btn" href="cv.html#engineering">Engineering CV</a><a class="btn" href="cv.html#corporate">Corporate CV</a><a class="btn" href="research.html">Research profile</a></div></div>
 <dl>
 <div><dt>Email</dt><dd><a href="mailto:mahdimahtab04@gmail.com">mahdimahtab04@gmail.com</a></dd></div>
 <div><dt>University email</dt><dd><a href="mailto:mahdinihal@iut-dhaka.edu">mahdinihal@iut-dhaka.edu</a></dd></div>
@@ -308,7 +344,7 @@ $("#heat").innerHTML=H.map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="44"/>').jo
 
 const secs=all("[data-bg]").map(el=>({el,c:[1,3,5].map(i=>parseInt(el.dataset.bg.substr(i,2),16))}));
 const lin=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4};
-const root=document.documentElement,hero=$(".hero"),pin=$(".pin"),steel=$("#steel");
+const root=document.documentElement,steel=$("#steel");
 let ask=0;
 const paint=()=>{ask=0;const h=innerHeight,y=h*.5;let i=0;
  secs.forEach((s,k)=>{s.t=s.el.getBoundingClientRect().top;if(s.t<=y)i=k});
@@ -318,7 +354,7 @@ const paint=()=>{ask=0;const h=innerHeight,y=h*.5;let i=0;
  root.style.setProperty("--bg","rgb("+c.join(",")+")");root.style.setProperty("--fg",L>.19?"#17181c":"#ffffff");
  $("#wa").classList.toggle("off",i===0||i===secs.length-1);
  $("#gauge").style.transform="scaleX("+clamp(scrollY/(root.scrollHeight-h))+")";
- const run=getComputedStyle(pin).position==="sticky"?(hero.offsetHeight-h)*.8:280,p=clamp((scrollY-10)/run);
+ const p=clamp((h*.62-steel.getBoundingClientRect().top)/(h*.42));
  steel.style.setProperty("--p",p);steel.classList.toggle("on",p>0&&p<1)};
 const queue=()=>{if(!ask)ask=requestAnimationFrame(paint)};
 addEventListener("scroll",queue,{passive:true});addEventListener("resize",queue);document.addEventListener("toggle",queue,true);paint();
