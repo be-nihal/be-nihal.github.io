@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahtab Mahdi Nihal</title>
+<meta name="claude:search" content="Personal portfolio website of a mechanical engineering student. Shows a race-car space-frame drawing with measured figures, selected projects, education with capstone and research, a filterable experience list, results, skills and contact links. White page with steel grey bands and a deep blue accent.">
+<meta name="description" content="Mahtab Mahdi Nihal, mechanical engineering student at IUT. Race-car chassis design, vehicle dynamics, morphing-wing UAV, composites research and robotics.">
+<meta property="og:title" content="Mahtab Mahdi Nihal, mechanical engineer">
+<meta property="og:description" content="Race-car chassis design, vehicle dynamics, morphing-wing UAV, composites research and robotics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..700&display=swap">
+<style>
+/* Palette from TIG-welded steel: neutral steel, the blue of the heat-affected zone, straw at each weld node */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15161a);--steel:light-dark(#ededea,#1f2025);--ink:light-dark(#17181c,#f1f0ec);--soft:light-dark(#54565e,#b3b4bb);--line:light-dark(#d5d5d1,#373940);--blue:light-dark(#2540a0,#a3b5ff);--fill:#2540a0;--straw:#dfa235}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--straw);outline-offset:3px;border-radius:3px}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.wrap{max-width:1160px;margin-inline:auto}
+h1,h2,h3{font-stretch:112%;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,42px);font-weight:600;letter-spacing:-.015em;margin-bottom:clamp(24px,3vw,40px)}
+h3{font-size:20px;font-weight:600;line-height:1.3}
+p{margin:0;max-width:66ch}
+ul{margin:0;padding-left:20px}
+.soft{color:var(--soft)}
+.steel{background:var(--steel)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 28px;padding:16px 0}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;padding:10px 0;display:inline-block}
+nav a:hover{color:var(--blue);text-decoration:underline}
+nav div{display:flex;flex-wrap:wrap;gap:0 24px}
+nav .me{font-weight:700}
+.hero{padding:0 max(5vw,16px) clamp(32px,4vw,56px)}
+.first{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 56px;align-items:center;padding-top:clamp(20px,4vw,56px)}
+h1{font-size:clamp(42px,5.6vw,68px);font-weight:700;letter-spacing:-.025em;line-height:1.02}
+.first p{font-size:19px;margin:22px 0 28px;max-width:42ch}
+.go{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:1.5px solid var(--ink);border-radius:4px;color:var(--ink);background:none;font:600 16px Archivo,Arial,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.main{background:var(--fill);border-color:var(--fill);color:#fff}
+.btn.main:hover{background:#1a2f7c}
+figure{margin:0}
+figure svg{width:100%;display:block}
+figcaption{font-size:14px;color:var(--soft);margin-top:6px}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px;margin:clamp(28px,4vw,48px) 0 0;padding-top:24px;border-top:1.5px solid var(--ink)}
+.nums dd{margin:0;font-size:clamp(28px,3.4vw,40px);font-weight:600;font-stretch:112%;line-height:1.1;letter-spacing:-.02em}
+.nums dd small{font-size:.5em;letter-spacing:0;font-weight:500}
+.nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:6px}
+.nums dt{font-size:15px;color:var(--soft);line-height:1.4}
+@media(max-width:480px){nav div{gap:0 16px}nav a{font-size:15px}}
+@media(max-width:860px){.first{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="hero steel" id="top"><div class="wrap">
+<nav aria-label="Main"><a class="me" href="#top">Mahtab Mahdi Nihal</a><div><a href="#work">Work</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#results">Results</a><a href="#contact">Contact</a></div></nav>
+<div class="first">
+<div>
+<h1>Mahtab Mahdi Nihal</h1>
+<p>Mechanical engineering student at the Islamic University of Technology, graduating in 2027. I design race-car chassis, simulate them, and take them through manufacture. I now manage the Formula IUT project.</p>
+<div class="go"><a class="btn main" href="https://www.linkedin.com/in/mahtabmahdi">View LinkedIn</a><a class="btn" href="#contact">Contact me</a></div>
+</div>
+<figure>
+<svg viewBox="70 50 850 335" role="img" aria-label="Side-view drawing of a tubular space-frame race-car chassis with wheels outlined"><line x1="80" y1="370" x2="910" y2="370" stroke="var(--line)" stroke-width="2"/><g id="wheels" fill="none" stroke="var(--soft)"></g><g id="tubes" stroke="var(--blue)" stroke-linecap="round"></g><g id="nodes" fill="var(--straw)" stroke="var(--steel)" stroke-width="2.5"></g></svg>
+<figcaption>Formula IUT Car 79 space frame, simplified side view, not to scale</figcaption>
+</figure>
+</div>
+<dl class="nums">
+<div><dt>Finished mass of the steel frame</dt><dd>45.7 <small>kg</small></dd></div>
+<div><dt>Torsional stiffness in the physical test, within 5.5% of simulation</dt><dd>1,448 <small>Nm/deg</small></dd></div>
+<div><dt>Side-impact safety factor, against a target of 1.2</dt><dd>2.8</dd></div>
+<div><dt>Inspection stickers at Formula Student China 2026, up from 3 in 2025</dt><dd>8 <small>of 10</small></dd></div>
+</dl>
+</div></header>
+
+<style>
+.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px 56px;padding-bottom:36px}
+.lead h3{font-size:clamp(24px,2.6vw,30px);margin-bottom:12px}
+.lead li{margin-bottom:8px}
+.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6px 56px;padding:22px 0;border-top:1px solid var(--line)}
+.row span{display:block;font-weight:400;font-stretch:100%;color:var(--soft);font-size:15px;margin-top:2px}
+@media(max-width:760px){.lead,.row{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<section class="band" id="work"><div class="wrap">
+<h2>Selected work</h2>
+<div class="lead">
+<div><h3>Space-frame chassis for Car 79</h3><p class="soft">Designed, analysed and built for Formula Student China 2026 as Senior Executive for Chassis, Ergonomics and Safety.</p></div>
+<ul>
+<li>FEA showed stress hotspots at the front wishbone nodes. Gussets and thicker tubing added 7.8% stiffness for 1.15 kg.</li>
+<li>TIG-welded in six weeks on a jig designed in SolidWorks and laser-cut from 6 mm plywood.</li>
+<li>Fixed seat with adjustable pedals, checked with a physical mockup and timed egress trials.</li>
+<li>Led a sub-team of six juniors through the 2025–26 season.</li>
+</ul>
+</div>
+<div class="row"><h3>Suspension prototyping and simulation<span>Formula IUT, two cars</span></h3><p>3D-printed the 2026 car's prototypes to check fit before machining, helped with CNC manufacture and worked through my own hardpoint iteration. Ran the previous car's suspension simulation in MSC Adams.</p></div>
+<div class="row"><h3>Sim racing engineering<span>Formula IUT, FSUK Sim Racing Series 2025–26</span></h3><p>Founding member and Lead Race Engineer. For the Engineering Challenge, the team diagnosed a flawed car setup and improved its pace by 4 seconds. We finished 9th in the world on our first entry.</p></div>
+<div class="row"><h3>SenseDot Braille writing pen<span>With Fahim Mohammad Tanim Siddique</span></h3><p>A pen that makes writing Braille 4 times faster and costs 6 times less than the alternatives. World finalist at Cezerifest 2024 in Ankara.</p></div>
+<div class="row"><h3>Mars rover<span>Team Conception Engineering, Mars Base Challenge 2025</span></h3><p>CAD, component selection and power analysis for a rover built for sample collection, subsurface analysis and environmental monitoring. We placed 4th.</p></div>
+</div></section>
+
+<style>
+.uni{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px;padding-bottom:20px;border-bottom:1.5px solid var(--ink)}
+.uni h3{font-size:clamp(22px,2.6vw,28px)}
+.parts>div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:6px 40px;padding:24px 0;border-bottom:1px solid var(--line)}
+.parts dt{font-weight:600;color:var(--blue)}
+.parts dd{margin:0}
+.parts dd p+p{margin-top:8px}
+.parts{margin:0 0 44px}
+.course{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:4px 32px}
+.sch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 56px}
+@media(max-width:700px){.parts>div,.sch{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band steel" id="education"><div class="wrap">
+<h2>Education</h2>
+<div class="uni"><div><h3>Islamic University of Technology (IUT)</h3><p>BSc in Mechanical Engineering</p></div><p class="soft">Jul 2023 – May 2027</p></div>
+<dl class="parts">
+<div><dt>Capstone</dt><dd><h3>Morphing-wing UAV</h3><p>An aircraft whose wing changes shape instead of relying on hinged flaps. The first stage is a 3D-printed demo wing with a servo-driven morphing trailing edge, controlled by an Arduino Nano. The next stage applies the wing to a flying UAV.</p></dd></div>
+<div><dt>Research</dt><dd><h3>Bend–twist coupled composites with physics-informed neural networks</h3><p>Asymmetric [+θ/−θ/+θ] glass/epoxy laminates at fibre angles of 15° to 60°, made by wet layup. Three-point bending and impact-hammer tests are paired with a PINN model that predicts coupled static and dynamic behaviour, for aerospace and wind-energy use.</p></dd></div>
+<div><dt>Project work</dt><dd><h3>Medical Assistant Bot</h3><p>Embedded-systems team project, 1st runner-up in the CezeriLab Project Competition 2025, run by IUT's Mechanical and Production Engineering department.</p><h3 style="margin-top:18px">Competition robots</h3><p>A line follower (Luna), a soccer bot and a remote-controlled bot. They have competed at CUET, IUT AUTOMECH, IUT Esonance and NRC.</p></dd></div>
+<div><dt>Coursework</dt><dd><ul class="course"><li>Machine Design</li><li>Control Systems</li><li>Automobile Engineering</li><li>Refrigeration and Air Conditioning</li><li>Industrial Management</li></ul></dd></div>
+<div><dt>Industrial attachment</dt><dd><h3>Chittagong Urea Fertilizer Limited (CUFL), BCIC</h3><p>Plant training at a BCIC fertilizer company, September to October 2026.</p></dd></div>
+</dl>
+<div class="sch"><div><h3>St. Joseph Higher Secondary School, Dhaka</h3><p class="soft">HSC, 2020 – 2022, GPA 5.00 / 5.00</p></div><div><h3>Cantonment Public School and College, Rangpur</h3><p class="soft">SSC, 2010 – 2020, GPA 5.00 / 5.00</p></div></div>
+</div></section>
+
+<style>
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 32px;margin-bottom:28px}
+.head h2{margin:0}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.seg button{border:0;background:none;color:var(--ink);font:600 15px Archivo,Arial,sans-serif;min-height:44px;padding:0 16px;cursor:pointer}
+.seg button+button{border-left:1.5px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible{outline-offset:-5px}
+.job{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 40px;padding:22px 0;border-top:1px solid var(--line)}
+.job[hidden]{display:none}
+.job time{color:var(--soft);font-size:15px;padding-top:2px}
+.job b{display:block;font-weight:500;color:var(--soft);margin-bottom:6px}
+@media(max-width:700px){.job{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="experience"><div class="wrap">
+<div class="head"><h2>Experience</h2><div class="seg" role="group" aria-label="Filter experience"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="e" aria-pressed="false">Engineering</button><button type="button" data-f="m" aria-pressed="false">Leadership</button></div></div>
+<div id="jobs">
+<div class="job" data-k="m"><time>Nov 2026 – present</time><div><h3>Project Manager</h3><b>Formula IUT</b><p>Manage the timeline and workflow of the whole project, plus sponsorship, procurement, competition logistics and external communication. Building a system to track progress, member engagement and the team's money.</p></div></div>
+<div class="job" data-k="e"><time>Mar 2026 – present</time><div><h3>Founding Member and Lead Race Engineer, Sim Racing</h3><b>Formula IUT</b><p>Set-up diagnosis, vehicle dynamics and data analysis for the FSUK series.</p></div></div>
+<div class="job" data-k="e m"><time>May 2025 – Nov 2026</time><div><h3>Senior Executive, Chassis, Ergonomics and Safety</h3><b>Formula IUT</b><p>Frame design, FEA validation and manufacture, leading six juniors.</p></div></div>
+<div class="job" data-k="e"><time>Apr 2024 – May 2025</time><div><h3>Junior Executive, Vehicle Dynamics</h3><b>Formula IUT</b><p>Ran Adams simulations and wrote the engineering design report.</p></div></div>
+<div class="job" data-k="m"><time>Nov 2026 – present</time><div><h3>Vice Chairperson</h3><b>IUT Embedded Systems and Automation Society</b><p>Plan the Arduino workshop and new events for IUT and other universities. Technical Director from April 2025 to November 2026, with final approval on technical decisions.</p></div></div>
+<div class="job" data-k="m"><time>Nov 2026 – present</time><div><h3>Joint Secretary, Technical Affairs</h3><b>IUT Automobile Society</b><p>Run AUTOMECH, the society's signature event. Assistant Head, Mechanical, from August 2025 to November 2026.</p></div></div>
+<div class="job" data-k="m"><time>Nov 2026 – present</time><div><h3>Director of Admin</h3><b>IMechE IUT Student Chapter</b><p>Responsible for the running of the chapter and its events. Earlier, as Senior Executive, helped organise the IMechE Grand Prix, an RC car race with 40 teams and over 200 participants.</p></div></div>
+<div class="job" data-k="e m"><time>Sep 2023 – Oct 2025</time><div><h3>Chief Technology Officer</h3><b>Biddyaa, EdTech startup</b><p>Built a low-cost course platform serving 500+ students across 3 institutions, cutting costs by 30%.</p></div></div>
+<div class="job" data-k="e"><time>Apr 2023 – May 2025</time><div><h3>Race Engineer</h3><b>Redline, sim racing team</b><p>Race engineer for a team formed with friends, racing in the Discord-based PSGL series.</p></div></div>
+<div class="job" data-k="m"><time>Jun 2021 – Aug 2022</time><div><h3>Senior Editor, Executive Committee</h3><b>Josephite Math Club</b><p>Helped host the JMC National Math Fest.</p></div></div>
+<div class="job" data-k="e"><time>May 2021 – Apr 2022</time><div><h3>Data Acquisition Team Member</h3><b>McLaren Shadow</b><p>Data acquisition and lap-time simulation.</p></div></div>
+<div class="job" data-k="m"><time>Apr 2020 – May 2021</time><div><h3>Writer</h3><b>Byangachi, online science magazine</b></div></div>
+</div>
+</div></section>
+
+<style>
+.res{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px}
+.res li{display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--line);align-items:baseline}
+.res b{font-size:24px;font-weight:600;font-stretch:112%;color:var(--blue);line-height:1.15}
+.res span span{display:block;color:var(--soft);font-size:15px}
+.sk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 40px;margin-top:clamp(48px,6vw,80px)}
+.sk h3{margin-bottom:8px}
+@media(max-width:860px){.res{grid-template-columns:minmax(0,1fr)}.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.res li{grid-template-columns:104px minmax(0,1fr)}.res b{font-size:20px}.sk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band steel" id="results"><div class="wrap">
+<h2>Results and awards</h2>
+<ul class="res">
+<li><b>9th</b><span>FSUK Sim Racing Series 2025–26<span>Global finalist, Formula IUT</span></span></li>
+<li><b>Top 10</b><span>Cezerifest 2024 world final, Ankara<span>SenseDot Braille pen</span></span></li>
+<li><b>4th</b><span>Mars Base Challenge 2025<span>Team Conception Engineering, 96 points</span></span></li>
+<li><b>Runner-up</b><span>CezeriLab Project Competition 2025<span>Medical Assistant Bot, 1st runner-up</span></span></li>
+<li><b>Champion</b><span>Tech Ink 2025<span>Technical writing, IEEE IUT</span></span></li>
+<li><b>Runner-up</b><span>SOFE 2025 Campus Heat<span>IMechE IUT Student Chapter</span></span></li>
+<li><b>3rd</b><span>AutoSculpt car part design<span>IUT Automobile Society, team Doc Hudson</span></span></li>
+<li><b>60%</b><span>CSCA certification scholarship<span>ISCEA, supply chain analysis, 2025</span></span></li>
+</ul>
+<div class="sk">
+<div><h3>CAD and FEA</h3><p class="soft">SolidWorks, Fusion 360, CATIA, Ansys, Abaqus, LS-DYNA</p></div>
+<div><h3>Vehicle dynamics</h3><p class="soft">MSC Adams, OptimumG, Lotus Shark, MoTeC, data acquisition</p></div>
+<div><h3>Code and electronics</h3><p class="soft">Python, MATLAB, C, C++, Arduino, embedded systems</p></div>
+<div><h3>Making and managing</h3><p class="soft">3D printing, DFM/DFA, Six Sigma, procurement, project management</p></div>
+</div>
+</div></section>
+</main>
+
+<style>
+#contact{background:var(--fill);color:#fff}
+#contact a{color:#fff}
+#contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px}
+#contact dl{margin:0}
+#contact dl div{padding:12px 0;border-top:1px solid #ffffff55}
+#contact dt{font-size:15px;color:#d5dcfa}
+#contact dd{margin:0;font-size:18px;font-weight:500;overflow-wrap:anywhere}
+#contact h2{margin-bottom:16px}
+footer{padding:20px max(5vw,16px);font-size:14px;color:var(--soft)}
+@media(max-width:760px){#contact .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="contact"><div class="wrap">
+<div><h2>Contact</h2><p>Open to engineering and management roles, internships and Formula Student collaborations.</p></div>
+<dl>
+<div><dt>Email</dt><dd><a href="mailto:mahdimahtab04@gmail.com">mahdimahtab04@gmail.com</a></dd></div>
+<div><dt>University email</dt><dd><a href="mailto:mahdinihal@iut-dhaka.edu">mahdinihal@iut-dhaka.edu</a></dd></div>
+<div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/mahtabmahdi">linkedin.com/in/mahtabmahdi</a></dd></div>
+<div><dt>Blog</dt><dd><a href="https://mahtabmahdi.blogspot.com/">mahtabmahdi.blogspot.com</a></dd></div>
+<div><dt>GitHub</dt><dd><a href="https://github.com/be-nihal">github.com/be-nihal</a></dd></div>
+</dl>
+</div></section>
+<footer><div class="wrap">Mahtab Mahdi Nihal, Gazipur, Bangladesh</div></footer>
+
+<script>
+{
+const N={A:[110,288],B:[110,236],C:[350,300],D:[345,172],E:[600,304],F:[592,78],G:[600,186],H:[348,246],I:[860,292],J:[850,212]};
+const T=["AB","AC","BD","AD","CD","CE","HG","DG","CG","HE","EF","FJ","GJ","EI","IJ","EJ","BH"];
+const main=["CD","EF","AC","CE","EI"];
+document.getElementById("tubes").innerHTML=T.map(t=>{const a=N[t[0]],b=N[t[1]];return '<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke-width="'+(main.includes(t)?9:5.5)+'"/>'}).join("");
+document.getElementById("nodes").innerHTML=Object.values(N).map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="8"/>').join("");
+document.getElementById("wheels").innerHTML=[235,775].map(x=>[65,38,6].map(r=>'<circle cx="'+x+'" cy="304" r="'+r+'" stroke-width="2"/>').join("")).join("");
+const b=[...document.querySelectorAll("[data-f]")],j=[...document.querySelectorAll(".job")];
+b.forEach(x=>x.addEventListener("click",()=>{const f=x.dataset.f;b.forEach(y=>y.setAttribute("aria-pressed",String(y===x)));j.forEach(r=>{r.hidden=f!=="all"&&!r.dataset.k.split(" ").includes(f)})}));
+}
+</script>
+</body>
+</html>
