@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mahtab Mahdi Nihal - CV</title>
-<meta name="description" content="Engineering CV and corporate CV of Mahtab Mahdi Nihal, mechanical engineering student at IUT, graduating 2027.">
+<meta name="description" content="CV of Mahtab Mahdi Nihal, mechanical engineering student at IUT, graduating 2027.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
 <style>
@@ -14,6 +14,7 @@ body{margin:0;background:#2540a0;color:var(--ink);font:15.5px/1.5 Archivo,"Helve
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;max-width:860px;margin:auto;padding:20px 16px}
 .bar a,.bar button{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;border:2px solid #fff;background:none;color:#fff;font:700 15px Archivo,Arial,sans-serif;text-decoration:none;cursor:pointer}
 .bar a.home{border:0;padding-left:0;margin-right:auto;text-decoration:underline;text-underline-offset:4px}
+.bar [hidden]{display:none}
 .bar [aria-current=true]{background:#fff;color:var(--blue)}
 .bar button{background:#f0b13c;border-color:#f0b13c;color:var(--ink)}
 :focus-visible{outline:3px solid #f0b13c;outline-offset:3px}
@@ -33,7 +34,7 @@ li{margin:1px 0}
 </style>
 </head>
 <body>
-<div class="bar"><a class="home" href="./">Back to portfolio</a><a href="#engineering">Engineering CV</a><a href="#corporate">Corporate CV</a><button type="button" id="save">Save as PDF</button></div>
+<div class="bar"><a class="home" href="./">Back to portfolio</a><a href="#engineering">Engineering CV</a><a href="#corporate">Corporate CV</a><a href="#academic" id="ac" hidden>Academic CV</a><button type="button" id="save">Save as PDF</button></div>
 
 <article id="engineering" class="on">
 <h1>Mahtab Mahdi Nihal</h1>
@@ -97,13 +98,39 @@ li{margin:1px 0}
 <ul><li>Senior Editor, Josephite Math Club, and Editor, Scintilla Science Club (2021–22); member, Lal Sabuj Society (2020–21)</li></ul>
 </article>
 
+<article id="academic">
+<h1>Mahtab Mahdi Nihal</h1>
+<p class="who"><a href="mailto:mahdinihal@iut-dhaka.edu">mahdinihal@iut-dhaka.edu</a> | <a href="mailto:mahdimahtab04@gmail.com">mahdimahtab04@gmail.com</a> | <a href="https://www.linkedin.com/in/mahtabmahdi">linkedin.com/in/mahtabmahdi</a> | <a href="https://be-nihal.github.io/research.html">be-nihal.github.io/research.html</a></p>
+<p>Mechanical engineering student working on composite mechanics and physics-informed machine learning. Looking for graduate research opportunities after graduating in 2027.</p>
+<h2>Education</h2>
+<h3>BSc in Mechanical Engineering, Islamic University of Technology (IUT), Bangladesh <span>Jul 2023 – expected 2027</span></h3>
+<ul><li>Relevant courses: Machine Design, Mechanics of Materials, Control Engineering, Heat Transfer, Fluid Mechanics, Automobile Engineering, Refrigeration and Air Conditioning, Industrial Management</li></ul>
+<p>HSC, St. Joseph Higher Secondary School, 2022. SSC, Cantonment Public School, Rangpur, 2020.</p>
+<h2>Research interests</h2>
+<p>Composite mechanics, physics-informed machine learning, structural dynamics, morphing structures, lightweight vehicle design</p>
+<h2>Research experience</h2>
+<h3>Bend–twist coupled composite structures using physics-informed neural networks (PINNs) <span>In progress</span></h3>
+<ul><li>Undergraduate research at IUT, supervised by Zahid Hossain</li><li>Fabricated asymmetric [+θ/−θ/+θ] glass/epoxy laminates (fibre angles 15° to 60°) by wet layup</li><li>Tested them with three-point bending and impact-hammer vibration tests</li><li>Building a PINN framework to predict their coupled static and dynamic response</li></ul>
+<h3>Morphing-wing UAV (capstone) <span>In progress</span></h3>
+<ul><li>3D-printed demonstrator wing with a NACA 0012 airfoil and a servo-driven morphing trailing edge, controlled by an Arduino Nano; next stage is a flying UAV</li></ul>
+<h2>Engineering projects</h2>
+<ul><li><b>Space-frame chassis, Formula Student China 2026:</b> designed and built a 45.7 kg steel frame; simulated torsional stiffness of 1,532 Nm/deg; reinforcement at the wishbone nodes added 7.8% stiffness for 1.15 kg</li><li><b>Suspension, Formula IUT:</b> multibody simulation in MSC Adams, 3D-printed prototypes and support for CNC manufacture</li><li><b>Mars rover, Mars Base Challenge 2025:</b> CAD, component selection and power analysis; the team placed 4th</li><li><b>SenseDot Braille writing pen:</b> built with Fahim Mohammad Tanim Siddique; world finalist at Cezerifest 2024, Ankara</li><li><b>Medical Assistant Bot:</b> embedded-systems team project, 1st runner-up, CezeriLab Project Competition 2025, IUT</li></ul>
+<h2>Technical skills</h2>
+<ul><li><b>Experimental:</b> wet layup, three-point bending, impact-hammer testing, 3D printing, Arduino and embedded systems</li><li><b>Simulation and CAD:</b> Ansys, Abaqus, LS-DYNA, MSC Adams, SolidWorks, Fusion 360, CATIA</li><li><b>Programming:</b> Python, MATLAB, C, C++</li></ul>
+<h2>Writing and honours</h2>
+<ul><li>Two articles in <a href="https://mpe.iutoic-dhaka.edu/uploads/pdf/1711944551_1365.pdf">STEM Chronicles</a>, ASME IUT Student Section, 2024 (student magazine)</li><li>Champion, Tech Ink 2025 technical writing contest, IEEE IUT</li><li>9th globally, FSUK Sim Racing Series 2025–26; prepared the Engineering Challenge report</li><li>National finalist, World Robotics Olympiad; national camp, Math (2020) and Junior Science (2018) Olympiads</li></ul>
+<h2>Leadership and industry</h2>
+<ul><li>Project Manager, Formula IUT (Nov 2026 – present); earlier led a chassis sub-team of six juniors</li><li>Vice Chairperson, IEEE Robotics &amp; Automation Society IUT Student Branch Chapter; Director of Admin, IMechE IUT Student Chapter; Joint Secretary, Technical Affairs, IUT Automobile Society (all Nov 2026 – present)</li><li>Industrial attachment, Chittagong Urea Fertilizer Limited (Sep – Oct 2026)</li><li>Languages: Bengali (native), English</li></ul>
+</article>
+
 <script>
 {
 document.documentElement.classList.add("js");
-const show=()=>{const k=location.hash==="#corporate"?"corporate":"engineering";
+const show=()=>{const k=["corporate","academic"].find(x=>location.hash==="#"+x)||"engineering";
+ document.getElementById("ac").hidden=k!=="academic";document.querySelector(".home").href=k==="academic"?"research.html":"./";
  document.querySelectorAll("article").forEach(a=>a.classList.toggle("on",a.id===k));
  document.querySelectorAll('.bar a[href^="#"]').forEach(a=>a.setAttribute("aria-current",String(a.hash==="#"+k)));
- document.title="Mahtab Mahdi Nihal - "+(k==="corporate"?"Corporate":"Engineering")+" CV";scrollTo(0,0)};
+ document.title="Mahtab Mahdi Nihal - "+(k[0].toUpperCase()+k.slice(1))+" CV";scrollTo(0,0)};
 addEventListener("hashchange",show);show();
 document.getElementById("save").addEventListener("click",()=>print());
 }
