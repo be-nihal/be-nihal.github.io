@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car 79 chassis - Mahtab Mahdi Nihal</title>
+<meta name="description" content="How the Formula IUT Car 79 space-frame chassis was designed, simulated, built and tested for Formula Student China 2026.">
+<meta property="og:title" content="Space-frame chassis for Car 79">
+<meta property="og:description" content="Design, simulation, build and torsion test of the Formula IUT chassis for Formula Student China 2026.">
+<meta property="og:image" content="https://be-nihal.github.io/img/frame.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:#2540a0}
+body{margin:0;color:#fff;font:17px/1.6 Archivo,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+section,header,footer{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+header{background:#2540a0;padding-top:16px}
+.wrap{max-width:1240px;margin-inline:auto}
+.home{display:inline-block;padding:10px 0;font-weight:600;margin-bottom:clamp(28px,4vw,56px)}
+h1,h2{margin:0;font-stretch:125%;font-weight:800;letter-spacing:-.035em;line-height:1;text-wrap:balance}
+h1{font-size:clamp(38px,6.6vw,92px)}
+h2{font-size:clamp(32px,4.6vw,62px);margin-bottom:clamp(20px,3vw,36px)}
+h3{margin:0 0 6px;font-size:21px;font-stretch:112%;font-weight:650;line-height:1.25}
+p{margin:0;max-width:62ch}
+p+p{margin-top:14px}
+.lede{font-size:19px;line-height:1.5;margin:22px 0 32px}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;object-fit:cover}
+.frame{aspect-ratio:1046/520}
+.cad{aspect-ratio:993/783}
+figcaption{font-size:14px;line-height:1.45;margin-top:8px;max-width:70ch}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px;margin:36px 0 0}
+.nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:8px}
+.nums dd{margin:0;font-size:clamp(30px,3.9vw,52px);font-weight:800;font-stretch:125%;line-height:1;letter-spacing:-.04em;white-space:nowrap}
+.nums small{font-size:.38em;letter-spacing:0;font-weight:600;font-stretch:100%}
+.nums dt{font-size:15px;line-height:1.35;max-width:28ch}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px;align-items:start}
+.two+.two,.after{margin-top:clamp(32px,4vw,56px)}
+.scroll{overflow-x:auto;margin-top:26px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:12px 18px 12px 0;border-top:1.5px solid currentColor}
+th{font-weight:650}
+.plot{overflow:hidden;background:#fff;aspect-ratio:1066/690}
+.plot img{width:104.2%;max-width:none;margin-top:-.6%}
+.design{background:#5e2c8a}
+.sim{background:#e8694a;color:#17181c}
+.build{background:#f0b13c;color:#17181c}
+.res{background:#fff0c2;color:#17181c}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border:2px solid currentColor;font-weight:700;font-size:16px;text-decoration:none}
+.btn:hover{background:#17181c;border-color:#17181c;color:#fff}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="home" href="./">Back to portfolio</a>
+<h1>Space-frame chassis for Car 79</h1>
+<p class="lede">The chassis Formula IUT took to Formula Student China 2026. I worked on the design, the FEA and the build with our chassis sub-team, as Senior Executive for Chassis, Ergonomics and Safety.</p>
+<figure><img class="frame" src="img/frame.jpg" alt="The welded steel frame of Car 79 on the build table, with the flag of Bangladesh on the wall behind it"><figcaption>The finished frame on the build table.</figcaption></figure>
+<dl class="nums">
+<div><dt>Weighed mass, against 45.19 kg in CAD</dt><dd>45.7 <small>kg</small></dd></div>
+<div><dt>Torsional stiffness in simulation</dt><dd>1,532 <small>Nm/deg</small></dd></div>
+<div><dt>Torsional stiffness in the physical test</dt><dd>1,448 <small>Nm/deg</small></dd></div>
+<div><dt>Stiffness gained from local reinforcement, for 1.15 kg</dt><dd>7.8 <small>%</small></dd></div>
+</dl>
+</div></header>
+
+<section class="design"><div class="wrap">
+<h2>Design</h2>
+<div class="two">
+<div><h3>Why a steel space frame</h3>
+<p>We chose it over a monocoque or a hybrid because it costs less, can be built in-house and can be repaired at the track.</p>
+<p>The frame is triangulated from the front hoop to the main hoop. Engine and suspension mounts sit on the nodes, so the loads stay along the tubes.</p>
+<div class="scroll"><table><thead><tr><th>Tube, outer diameter × wall</th><th>Where it is used</th></tr></thead><tbody>
+<tr><td>25.4 × 2.0 mm</td><td>Main hoop, front hoop, rear bulkhead</td></tr>
+<tr><td>25.4 × 1.6 mm</td><td>Front bulkhead, side impact structure</td></tr>
+<tr><td>25.4 × 1.2 mm</td><td>Bracing and support members</td></tr>
+</tbody></table></div></div>
+<figure><img class="cad" src="img/cad.jpg" loading="lazy" alt="CAD views of the frame: front, side, top and isometric"><figcaption>Front, side, top and isometric views in SolidWorks.</figcaption></figure>
+</div>
+</div></section>
+
+<section class="sim"><div class="wrap">
+<h2>Simulation</h2>
+<div class="two">
+<div><h3>Torsion</h3>
+<p>A linear static beam model in SolidWorks Simulation. The rear suspension pickup points were fixed and equal and opposite 300 N loads were applied at the front pickup points, 1.20 m apart.</p>
+<p>That is a torque of 360 Nm. The frame twisted 0.235°, which gives 1,532 Nm/deg.</p></div>
+<div><h3>Reinforcement</h3>
+<p>In the torsion case, stress was highest at the front lower wishbone mounting nodes. We reinforced them with triangulated gussets and thicker tubing. Stiffness rose by about 7.8% and mass by 1.15 kg.</p></div>
+</div>
+<div class="two">
+<figure><a href="img/Front%20impact%20displacement.png"><div class="plot"><img src="img/Front%20impact%20displacement.png" loading="lazy" alt="Front impact displacement plot of the frame, blue at the front bulkhead and red at the rear"></div></a><figcaption>Front impact study: displacement, up to 2.72 mm. The deformation is drawn about 100 times larger than it is.</figcaption></figure>
+<figure><a href="img/Front%20Impact.png"><div class="plot"><img src="img/Front%20Impact.png" loading="lazy" alt="Front impact stress plot of the frame, highest at the lower corners of the front bulkhead"></div></a><figcaption>Front impact study: axial and bending stress, highest at the front bulkhead.</figcaption></figure>
+</div>
+</div></section>
+
+<section class="build"><div class="wrap">
+<h2>Build and test</h2>
+<div class="two">
+<div><h3>Material</h3><p>Falcon mild steel pipe, ASTM A53 Type S Grade A, sourced in Bangladesh. We chose steel for its strength, toughness, weldability and cost.</p></div>
+<div><h3>Jig</h3><p>Designed in SolidWorks, laser-cut from 6 mm plywood, and glued and clamped to a flat 4 × 12 ft table. T-shaped jigs stopped the tubes bending under load.</p></div>
+</div>
+<div class="two">
+<div><h3>Welding</h3><p>Tubes were notched by hand grinder to SolidWorks templates. A BTEB-certified welder TIG-welded the frame, followed by stress relief, heat treatment and an alignment check. The build took six weeks.</p></div>
+<div><h3>Physical torsion test</h3><p>The test gave 1,448 Nm/deg, about 5.5% below the simulation.</p></div>
+</div>
+</div></section>
+
+<section class="res"><div class="wrap">
+<h2>At the competition</h2>
+<p>Car 79 received 8 of 10 inspection stickers at Formula Student China 2026, compared with 3 the year before. That was the work of every sub-team, not only the chassis.</p>
+<div class="go"><a class="btn" href="./#work">More projects</a><a class="btn" href="./#contact">Contact</a><a class="btn" href="https://www.linkedin.com/in/mahtabmahdi">LinkedIn</a></div>
+</div></section>
+</body>
+</html>
