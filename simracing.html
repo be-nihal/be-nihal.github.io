@@ -59,81 +59,127 @@ th{font-weight:650}
 #tip{position:fixed;z-index:9;background:#17181c;color:#fff;padding:7px 11px;font-size:14px;line-height:1.3;pointer-events:none;max-width:240px}
 .meta{font-weight:650;margin-bottom:18px}
 .nums dd{white-space:normal}
+.top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:32px 64px;align-items:center}
+.top h1{margin-bottom:0}
+.ph{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden;aspect-ratio:var(--r)}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.ph:hover img{transform:scale(1.04)}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.maps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start}
+.map{background:#17181c;color:#fff;padding:18px}
+.map h3{margin-top:12px}
+.map svg,.dark svg{display:block;width:100%;height:auto}
+.map p{font-size:15px;line-height:1.45}
+.dark{background:#17181c;color:#fff;padding:clamp(14px,2vw,26px)}
+.dark .ch{fill:#fff}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pair b{display:block;font-size:17px}
+.key{display:flex;align-items:center;gap:10px;font-size:14px;margin-top:14px}
+.key i{width:130px;height:8px}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch;margin-top:14px}
+.charts h3,.card h3{margin-bottom:14px}
+details>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:12px;min-height:44px;font-weight:700}
+details>summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;font-weight:500;line-height:1}
+details[open]>summary::after{content:"−"}
+.more{margin-top:22px}
+.more>summary{padding:0 16px;border:2px solid currentColor}
+.more>summary+*{margin-top:18px}
+dialog{border:0;padding:0;background:none;max-width:94vw;max-height:94vh}
+dialog::backdrop{background:#0d0f16e8}
+dialog img{display:block;max-width:94vw;max-height:90vh;cursor:zoom-out}
+@media(max-width:1000px){.maps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.top,.charts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.maps,.shots{grid-template-columns:minmax(0,1fr)}}
 </style>
+<meta property="og:image" content="https://be-nihal.github.io/img/sim-finalists.jpg">
 </head>
 <body>
 <header><div class="wrap">
 <a class="home" href="./">Back to portfolio</a>
+<div class="top"><div>
 <h1>Sim racing engineering</h1>
-<p class="lede">In the FSUK Engineering Challenge, teams get a race car in a simulator, find what is wrong with it from the telemetry, and justify a better setup. I led the Formula IUT sim racing team and was its Lead Race Engineer. We were the first team from Bangladesh to compete.</p>
-<dl class="nums">
-<div><dt>In the final round of the Engineering Challenge, 2025–26</dt><dd>9th</dd></div>
-<div><dt>Cars worked on, from Formula 4 to GT1</dt><dd>4</dd></div>
-<div><dt>Extra rear ride height above 200 km/h after our Maserati fix</dt><dd>9 <small>mm</small></dd></div>
-<div><dt>Best lap gained in our final-round tests on a heavier fuel load</dt><dd>1.3 <small>s</small></dd></div>
-</dl>
-</div></header>
+<p class="lede">Team lead and Lead Race Engineer, Formula IUT. We read the telemetry, found the fault and fixed the car.</p>
+<dl class="nums" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+<div><dt>Engineering Challenge, final round</dt><dd>9th</dd></div>
+<div><dt>Race, Final B</dt><dd>9th</dd></div>
+<div><dt>Teams in the 2026 series, from 19 countries</dt><dd>73</dd></div>
+<div><dt>Team from Bangladesh to compete</dt><dd>1st</dd></div>
+</dl></div>
+<button class="ph" style="--r:74/100"><img src="img/sim-final.jpg" alt="Formula IUT driver and engineer at the rig during the final round: 9th in the Engineering Challenge and 9th in Final B"></button>
+</div></div></header>
 
 <section class="design"><div class="wrap">
-<h2>The car that went weightless</h2>
-<p class="meta">Round 4: Maserati MC12 GT1, Sepang</p>
-<div class="two">
-<div><h3>The problem</h3>
-<p>The car snapped into oversteer in Sepang's fast corners. Its rear springs had been softened and the front wing set to maximum.</p>
-<p>The telemetry showed the rear sinking under aero load at speed, then losing downforce suddenly as it rose again.</p>
-<h3 style="margin-top:28px">The fix</h3>
-<p>We stiffened and raised the rear, lowered the front and took most of the front wing off. The rear now rides higher, and the two laps we compared went from 2:07.3 to 2:06.4.</p>
-<div class="scroll"><table><thead><tr><th>Setting</th><th>Given</th><th>Ours</th></tr></thead><tbody><tr><td>Front / rear wing</td><td>7 / 8</td><td>2 / 8</td></tr><tr><td>Front / rear wheel rate</td><td>130 / 90</td><td>140 / 125</td></tr><tr><td>Front / rear height setting</td><td>170 / 100</td><td>150 / 130</td></tr></tbody></table></div></div>
-<figure><div class="card"><svg class="ch" viewBox="0 0 600 400" role="img" aria-label="Two histograms of rear ride height over one Sepang lap. The original setup centres on 52 mm, ours on 64 mm."><text x="20" y="25" font-weight="700">Original setup</text><rect tabindex="0" data-tip="Original setup: 30–35 mm, 0% of the lap" x="21.0" y="168.8" width="45.1" height="1.2" rx="3" fill="#e8694a"/><rect tabindex="0" data-tip="Original setup: 35–40 mm, 0% of the lap" x="68.1" y="168.8" width="45.1" height="1.2" rx="3" fill="#e8694a"/><rect tabindex="0" data-tip="Original setup: 40–45 mm, 4% of the lap" x="115.2" y="158.2" width="45.1" height="11.8" rx="3" fill="#e8694a"/><rect tabindex="0" data-tip="Original setup: 45–50 mm, 35% of the lap" x="162.2" y="64.1" width="45.1" height="105.9" rx="3" fill="#e8694a"/><rect tabindex="0" data-tip="Original setup: 50–55 mm, 27% of the lap" x="209.3" y="87.6" width="45.1" height="82.4" rx="3" fill="#e8694a"/><rect tabindex="0" data-tip="Original setup: 55–60 mm, 22% of the lap" x="256.4" y="104.1" width="45.1" height="65.9" rx="3" fill="#e8694a"/><rect tabindex="0" data-tip="Original setup: 60–65 mm, 9% of the lap" x="303.5" y="144.1" width="45.1" height="25.9" rx="3" fill="#e8694a"/><rect tabindex="0" data-tip="Original setup: 65–70 mm, 1% of the lap" x="350.6" y="166.5" width="45.1" height="3.5" rx="3" fill="#e8694a"/><rect tabindex="0" data-tip="Original setup: 75–80 mm, 0% of the lap" x="444.8" y="168.8" width="45.1" height="1.2" rx="3" fill="#e8694a"/><rect tabindex="0" data-tip="Original setup: 80–85 mm, 0% of the lap" x="491.8" y="168.8" width="45.1" height="1.2" rx="3" fill="#e8694a"/><path d="M20 170H585" stroke="#17181c" stroke-opacity=".35"/><path d="M224.3 170V38" stroke="#17181c" stroke-width="2" stroke-dasharray="5 4"/><text x="232.3" y="46">median 52 mm</text><text x="20" y="205" font-weight="700">Our setup</text><rect tabindex="0" data-tip="Our setup: 35–40 mm, 0% of the lap" x="68.1" y="348.8" width="45.1" height="1.2" rx="3" fill="#3a5bd0"/><rect tabindex="0" data-tip="Our setup: 40–45 mm, 0% of the lap" x="115.2" y="348.8" width="45.1" height="1.2" rx="3" fill="#3a5bd0"/><rect tabindex="0" data-tip="Our setup: 50–55 mm, 8% of the lap" x="209.3" y="325.1" width="45.1" height="24.9" rx="3" fill="#3a5bd0"/><rect tabindex="0" data-tip="Our setup: 55–60 mm, 19% of the lap" x="256.4" y="293.1" width="45.1" height="56.9" rx="3" fill="#3a5bd0"/><rect tabindex="0" data-tip="Our setup: 60–65 mm, 26% of the lap" x="303.5" y="270.6" width="45.1" height="79.4" rx="3" fill="#3a5bd0"/><rect tabindex="0" data-tip="Our setup: 65–70 mm, 22% of the lap" x="350.6" y="284.8" width="45.1" height="65.2" rx="3" fill="#3a5bd0"/><rect tabindex="0" data-tip="Our setup: 70–75 mm, 17% of the lap" x="397.7" y="297.8" width="45.1" height="52.2" rx="3" fill="#3a5bd0"/><rect tabindex="0" data-tip="Our setup: 75–80 mm, 6% of the lap" x="444.8" y="332.2" width="45.1" height="17.8" rx="3" fill="#3a5bd0"/><rect tabindex="0" data-tip="Our setup: 80–85 mm, 0% of the lap" x="491.8" y="348.8" width="45.1" height="1.2" rx="3" fill="#3a5bd0"/><path d="M20 350H585" stroke="#17181c" stroke-opacity=".35"/><path d="M341.1 350V218" stroke="#17181c" stroke-width="2" stroke-dasharray="5 4"/><text x="349.1" y="226">median 64 mm</text><text x="20.0" y="372" text-anchor="middle">30</text><text x="114.2" y="372" text-anchor="middle">40</text><text x="208.3" y="372" text-anchor="middle">50</text><text x="302.5" y="372" text-anchor="middle">60</text><text x="396.7" y="372" text-anchor="middle">70</text><text x="490.8" y="372" text-anchor="middle">80</text><text x="585.0" y="372" text-anchor="middle">90</text><text x="302.5" y="394" text-anchor="middle">Rear ride height, mm</text></svg></div><figcaption>Share of one lap spent at each rear ride height, average of left and right. From our MoTeC logs.</figcaption></figure>
-</div>
+<h2>Four cars, four circuits</h2>
+<div class="maps" id="maps"></div>
+<div class="key"><span>Slow</span><i style="background:linear-gradient(90deg,#6b4a14,#f0b13c,#fff0c2)"></i><span>Fast. Drawn from our own lap logs.</span></div>
 </div></section>
 
 <section class="sim"><div class="wrap">
-<h2>The final round</h2>
-<p class="meta">IER P13b, Road America</p>
-<div class="two">
-<figure><div class="card"><svg class="ch" viewBox="0 0 600 270" role="img" aria-label="Flying lap times at Road America for three setups. Best laps: original 1:57.8, ours on low fuel 1:56.0, ours on heavy fuel 1:56.5."><path d="M215.0 14V214" stroke="#17181c" stroke-opacity=".16"/><text x="215.0" y="236" text-anchor="middle">1:55</text><path d="M305.0 14V214" stroke="#17181c" stroke-opacity=".16"/><text x="305.0" y="236" text-anchor="middle">1:56</text><path d="M395.0 14V214" stroke="#17181c" stroke-opacity=".16"/><text x="395.0" y="236" text-anchor="middle">1:57</text><path d="M485.0 14V214" stroke="#17181c" stroke-opacity=".16"/><text x="485.0" y="236" text-anchor="middle">1:58</text><path d="M575.0 14V214" stroke="#17181c" stroke-opacity=".16"/><text x="575.0" y="236" text-anchor="middle">1:59</text><text x="0" y="44" font-weight="700">Original setup</text><text x="0" y="63">40 L at the start</text><circle tabindex="0" data-tip="Original setup: 1:58.0, 2 laps" cx="485.0" cy="46" r="8" fill="#e8694a" stroke="#fff" stroke-width="2"/><circle tabindex="0" data-tip="Original setup: 1:57.8" cx="467.0" cy="46" r="8" fill="#e8694a" stroke="#fff" stroke-width="2"/><text x="453.0" y="51" text-anchor="end" font-weight="700">1:57.8</text><text x="0" y="112" font-weight="700">Our setup, low fuel</text><text x="0" y="131">10 L at the start</text><circle tabindex="0" data-tip="Our setup, low fuel: 1:56.0, 2 laps" cx="305.0" cy="114" r="8" fill="#3a5bd0" stroke="#fff" stroke-width="2"/><text x="291.0" y="119" text-anchor="end" font-weight="700">1:56.0</text><text x="0" y="180" font-weight="700">Our setup, heavy fuel</text><text x="0" y="199">75 L at the start</text><circle tabindex="0" data-tip="Our setup, heavy fuel: 1:58.0" cx="485.0" cy="182" r="8" fill="#3a5bd0" stroke="#fff" stroke-width="2"/><circle tabindex="0" data-tip="Our setup, heavy fuel: 1:57.0" cx="395.0" cy="182" r="8" fill="#3a5bd0" stroke="#fff" stroke-width="2"/><circle tabindex="0" data-tip="Our setup, heavy fuel: 1:56.5" cx="350.0" cy="182" r="8" fill="#3a5bd0" stroke="#fff" stroke-width="2"/><text x="336.0" y="187" text-anchor="end" font-weight="700">1:56.5</text><text x="395" y="262" text-anchor="middle">Lap time, minutes</text></svg></div><figcaption>Full flying laps only. Times are read from logs sampled at 2 to 5 Hz, so each is good to about half a second.</figcaption></figure>
-<div><h3>Two setups, two fuel loads</h3>
-<p>We built one setup for a light car and one for a heavy car, then compared tyre pressures, balance and tyre wear against the original.</p>
-<p>The low-fuel time is helped by a lighter car. The heavy-fuel run is the stronger result: it started with 35 litres more than the original and its best lap was still 1.3 seconds quicker.</p></div>
+<h2>The car that went weightless</h2>
+<p class="meta">Maserati MC12 GT1, Sepang. Brighter means the rear is running lower.</p>
+<div class="dark"><div class="pair"><div><b>Given setup</b><svg id="ra" viewBox="-12 -12 424 350" role="img" aria-label="Sepang map with the given setup. The rear runs low along the straights and fast corners."></svg></div><div><b>Our setup</b><svg id="rb" viewBox="-12 -12 424 350" role="img" aria-label="Sepang map with our setup. The rear runs higher around the whole lap."></svg></div></div>
+<div class="key"><span>45 mm</span><i style="background:linear-gradient(90deg,#ff8a66,#5a2c22)"></i><span>70 mm</span></div></div>
+<div class="charts">
+<div class="card"><h3>Rear ride height across the lap</h3><svg class="ch" id="hist" viewBox="0 0 600 300" role="img" aria-label="Rear ride height is centred on 52 mm with the given setup and 64 mm with ours"></svg></div>
+<div class="card"><h3>Time gained over the lap</h3><svg class="ch" id="delta" viewBox="0 0 600 300" role="img" aria-label="Our setup finishes the lap about 0.9 seconds ahead"></svg></div>
 </div>
+<details class="more"><summary>How we fixed it</summary><div class="two"><div><p>The car snapped into oversteer in the fast corners. Soft rear springs let the rear sink under aero load, and the downforce vanished when it rose again.</p><p>We stiffened and raised the rear, lowered the front and took most of the front wing off. The charts compare one logged lap of each setup.</p></div><div><table><thead><tr><th>Front / rear</th><th>Given</th><th>Ours</th></tr></thead><tbody><tr><td>Wing</td><td>7 / 8</td><td>2 / 8</td></tr><tr><td>Wheel rate</td><td>130 / 90</td><td>140 / 125</td></tr><tr><td>Height setting</td><td>170 / 100</td><td>150 / 130</td></tr></tbody></table></div></div></details>
 </div></section>
 
 <section class="build"><div class="wrap">
-<h2>Earlier rounds</h2>
-<div class="two">
-<div><h3>Round 2: curing understeer</h3>
-<p class="meta">Tatuus Formula 4 car, Interlagos</p>
-<p>The front tyres locked under braking and the car would not rotate. We compared the steering angle the corner needed with what the driver used, then freed the car with a softer front anti-roll bar, an open coast differential and more rear brake bias.</p>
-<div class="scroll"><table><thead><tr><th>Setting</th><th>Given</th><th>Ours</th></tr></thead><tbody><tr><td>Front / rear anti-roll bar</td><td>30 / 0</td><td>23 / 2</td></tr><tr><td>Differential, coast</td><td>90</td><td>51</td></tr><tr><td>Differential, power</td><td>10</td><td>10</td></tr></tbody></table></div></div>
-<div><h3>Round 3: making tyres last</h3>
-<p class="meta">Radical SR3, TT Assen</p>
-<p>With tyres wearing at five times the normal rate, we tested pressures, camber and toe. We used the results to set a race setup and a qualifying setup.</p>
-<div class="scroll"><table><thead><tr><th>One logged lap</th><th>Race</th><th>Qualifying</th></tr></thead><tbody><tr><td>Lap time</td><td>1:41.2</td><td>1:40.5</td></tr><tr><td>Front-left grip lost in that lap</td><td>0.80%</td><td>0.88%</td></tr></tbody></table></div></div>
+<h2>What the data told us</h2>
+<div class="charts" style="margin-top:0">
+<div class="card"><h3>Faster with 35 litres more fuel</h3><svg class="ch" id="laps" viewBox="0 0 600 300" role="img" aria-label="Best laps at Road America: given setup 1:57.8 on 40 litres, ours 1:56.0 on 10 litres and 1:56.5 on 75 litres"></svg><details><summary>Read more</summary><p>IER P13b, Road America. We built one setup for a light car and one for a heavy car. Each dot is a flying lap, good to about half a second because of the logging rate.</p></details></div>
+<div class="card"><h3>Quicker laps cost more tyre</h3><svg class="ch" id="tyre" viewBox="0 0 600 300" role="img" aria-label="Scatter of lap time against front-left grip lost. The qualifying setup is fastest and loses the most grip."></svg><details><summary>Read more</summary><p>Radical SR3, TT Assen, with tyre wear at five times normal. Each dot is one lap with a different pressure, camber or toe. The race and qualifying laps were run on slightly older tyres.</p></details></div>
 </div>
 </div></section>
 
-<section class="res"><div class="wrap">
-<h2>My part and the team</h2>
-<div class="two">
-<div><h3>What I did</h3>
-<p>I led the team, oversaw the race engineering, processed the Engineering Challenge data and helped set race strategy.</p>
-<p>Tools: MoTeC, MATLAB and Excel.</p></div>
-<div><h3>Team</h3>
-<p>Drivers: Tamim Mahrush and Mahriz Hossain.<br>Lead Performance Engineer: Jamee.<br>Engineer: Rakin Abrar.<br>With thanks to Fatin and Nazmus Towaha.</p></div>
+<section class="design"><div class="wrap">
+<h2>The final at Williams F1</h2>
+<button class="ph" style="--r:1046/762"><img src="img/sim-finalists.jpg" loading="lazy" alt="All the finalists around a Williams F1 car at the team's headquarters in Grove, UK"></button>
+<div class="shots">
+<button class="ph" style="--r:74/100"><img src="img/sim-nihal.jpg" loading="lazy" style="object-position:62% 50%" alt="In the Formula IUT team jacket at the final"></button>
+<button class="ph" style="--r:74/100"><img src="img/sim-rig.jpg" loading="lazy" alt="An engineer standing behind the driver at a racing rig"></button>
+<button class="ph" style="--r:74/100"><img src="img/sim-cockpit.jpg" loading="lazy" alt="Driver's view of the wheel and the track on screen"></button>
 </div>
-<div class="go">
-<!-- LINKEDIN POST: put the address in href and remove these comment marks
-<a class="btn" href="">Read my LinkedIn post</a>
--->
-<a class="btn" href="./">Back to portfolio</a></div>
+<details class="more"><summary>What happened in the race</summary><p>A pile-up at the start broke our suspension and knocked the steering out of line. The team kept the car going to the flag and finished 9th in Final B.</p></details>
+</div></section>
+
+<section class="res"><div class="wrap">
+<h2>The team</h2>
+<button class="ph" style="--r:1046/762"><img src="img/sim-team.jpg" loading="lazy" alt="The Formula IUT sim racing team outside Williams F1 headquarters"></button>
+<details class="more"><summary>Who did what</summary><div class="two"><div><h3>Me</h3><p>Led the team, oversaw the race engineering, processed the Engineering Challenge data and helped set strategy. Tools: MoTeC, MATLAB and Excel.</p></div><div><h3>Team</h3><p>Tamim Mahrush Naser and Mahriz Hossain, drivers. Jamee, Lead Performance Engineer. Rakin Abrar, engineer. With Ahmed Nur Fatin and Nazmus Towaha. Driver development partner: Auto Rebellion.</p></div></div></details>
+<div class="go"><a class="btn" href="./">Back to portfolio</a></div>
+<figcaption style="margin-top:28px">Photos: Formula IUT and Auto Rebellion.</figcaption>
 </div></section>
 <div id="tip" role="status" hidden></div>
+<dialog id="box"><img alt=""></dialog>
 <script>
-const tip=document.getElementById("tip");
-document.querySelectorAll("[data-tip]").forEach(e=>{const show=()=>{tip.textContent=e.dataset.tip;tip.hidden=false;const r=e.getBoundingClientRect(),w=tip.offsetWidth;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+"px";tip.style.top=Math.max(8,r.top-tip.offsetHeight-8)+"px"},hide=()=>tip.hidden=true;
-e.addEventListener("pointerenter",show);e.addEventListener("focus",show);e.addEventListener("pointerleave",hide);e.addEventListener("blur",hide)});
-addEventListener("scroll",()=>tip.hidden=true,{passive:true});
+{
+// Circuit points are [x, y, km/h], taken every 1/80 of a lap from our logs
+const D={"int":[[232,96,224],[227,76,225],[222,56,226],[217,37,212],[211,17,137],[200,0,103],[181,1,110],[164,11,134],[144,9,146],[125,3,160],[104,4,168],[86,12,175],[71,27,182],[61,45,189],[54,64,195],[49,83,199],[44,103,204],[38,123,208],[33,143,211],[28,162,215],[22,182,218],[17,202,221],[11,221,223],[5,241,213],[0,261,162],[0,281,130],[13,296,133],[33,301,148],[53,300,162],[73,294,170],[89,282,177],[103,267,184],[114,250,190],[125,233,194],[136,216,196],[148,199,199],[161,183,192],[178,172,176],[198,170,158],[216,178,157],[228,195,165],[234,214,152],[236,235,97],[222,247,85],[203,240,110],[185,244,95],[183,264,120],[195,280,139],[209,295,151],[218,313,131],[220,333,83],[202,336,100],[188,321,128],[173,307,145],[154,301,160],[134,303,170],[118,314,177],[105,331,185],[94,348,174],[84,366,112],[87,385,115],[103,397,134],[123,400,146],[143,398,157],[163,394,166],[183,388,171],[201,378,177],[216,365,183],[228,348,188],[236,329,193],[241,310,197],[246,290,202],[250,270,206],[253,249,209],[255,229,211],[254,209,214],[252,188,217],[249,168,219],[244,148,221],[240,128,222]],"ass":[[144,321,174],[132,332,184],[119,343,192],[106,354,196],[93,364,202],[80,375,207],[67,386,173],[54,396,138],[37,397,131],[23,388,148],[12,376,160],[4,361,171],[1,344,179],[0,327,146],[8,313,119],[24,310,116],[36,320,118],[36,337,133],[29,352,88],[40,361,69],[50,349,110],[56,333,135],[61,317,152],[68,302,165],[76,287,176],[85,272,185],[94,258,191],[103,244,198],[113,231,204],[123,217,209],[133,203,214],[143,190,216],[153,176,178],[166,166,148],[182,160,152],[195,151,158],[203,136,162],[203,120,171],[203,103,178],[204,86,150],[213,72,146],[228,65,154],[245,66,164],[261,66,175],[278,65,183],[295,64,190],[312,64,193],[329,64,147],[344,57,126],[351,42,142],[351,25,156],[356,9,126],[370,0,113],[385,5,134],[396,17,147],[400,33,159],[396,50,166],[388,64,176],[379,78,185],[370,92,192],[358,104,195],[344,114,200],[329,121,205],[314,128,210],[298,135,214],[283,141,218],[266,145,220],[250,149,222],[234,155,223],[220,164,223],[209,176,221],[201,191,219],[198,208,217],[199,225,219],[200,242,188],[199,259,134],[191,273,111],[178,283,133],[168,296,151],[157,309,163]],"sep":[[177,158,208],[201,156,219],[225,154,226],[248,152,233],[272,150,239],[296,148,245],[319,146,249],[343,143,247],[367,141,183],[391,142,95],[400,160,71],[378,163,77],[369,180,93],[381,200,140],[384,223,166],[379,247,184],[366,266,193],[347,280,203],[324,288,211],[302,295,218],[280,304,225],[258,313,228],[236,323,155],[213,326,86],[201,307,120],[200,283,153],[197,260,174],[188,238,183],[170,222,175],[147,217,164],[125,225,160],[107,240,147],[83,242,148],[62,231,166],[45,215,185],[29,197,198],[14,179,177],[0,159,125],[1,136,145],[16,118,137],[39,113,156],[63,112,177],[86,112,192],[110,111,206],[134,109,214],[158,106,148],[177,96,64],[162,79,118],[146,63,139],[142,40,154],[148,17,146],[164,0,106],[187,4,129],[204,20,159],[221,37,181],[239,52,190],[261,60,172],[284,56,178],[307,48,190],[330,48,181],[353,56,116],[364,75,92],[349,92,114],[325,96,149],[302,99,172],[278,102,190],[255,106,203],[231,110,215],[208,114,223],[184,118,230],[161,122,237],[137,126,243],[114,130,247],[90,134,199],[67,138,103],[55,155,84],[74,167,116],[98,166,152],[122,163,175],[145,161,191]],"ram":[[1,181,249],[1,160,254],[2,139,258],[2,118,262],[2,97,266],[2,76,268],[2,55,265],[3,34,197],[12,16,180],[30,7,193],[51,5,210],[72,2,224],[93,0,234],[114,0,164],[131,12,142],[132,32,168],[128,53,188],[125,73,207],[120,94,219],[115,115,229],[109,135,239],[103,154,245],[96,175,250],[88,194,256],[80,213,260],[73,233,264],[67,254,266],[62,274,208],[58,295,121],[71,308,113],[92,306,156],[113,306,167],[134,303,111],[140,284,147],[137,263,180],[140,242,197],[153,226,210],[170,214,225],[188,202,236],[204,190,207],[220,175,114],[216,156,135],[202,140,169],[196,121,189],[201,101,197],[217,88,180],[237,86,190],[255,97,205],[265,115,215],[269,135,227],[273,156,237],[277,177,245],[280,197,250],[276,218,252],[266,236,255],[252,252,258],[237,268,262],[223,282,265],[210,299,268],[198,316,270],[189,335,272],[181,355,273],[174,375,208],[167,394,125],[148,400,142],[129,391,171],[112,379,192],[95,366,204],[75,362,210],[55,366,220],[35,373,204],[14,373,142],[0,358,153],[0,337,181],[1,316,200],[1,295,214],[1,274,222],[1,253,229],[1,232,237],[1,211,243]],"ha":[47,48,47,46,43,46,43,51,64,58,62,60,54,53,50,49,49,46,44,44,47,48,61,42,50,52,51,50,48,49,57,56,54,51,48,48,56,56,53,53,47,48,48,48,50,64,55,54,56,52,62,57,53,50,45,49,45,52,49,51,61,57,53,50,48,48,48,47,46,46,46,46,45,53,61,58,52,47,49,48],"hb":[58,57,55,55,51,54,52,56,74,75,72,72,69,66,62,59,60,57,54,53,55,57,75,52,63,66,64,62,56,60,60,70,66,63,61,60,74,69,66,67,67,60,61,60,60,76,68,68,66,67,76,71,66,63,57,63,49,63,57,65,74,67,68,63,61,58,58,58,56,55,55,55,56,66,75,71,65,58,62,60],"dl":[0.0,0.0,0.01,0.01,-0.18,-0.48,-0.6,-0.54,-0.52,-0.53,-0.54,-0.53,-0.44,-0.49,-0.48,-0.48,-0.44,-0.38,-0.33,-0.25,-0.37,-0.35,-0.34,-0.18,-0.29,-0.57,-0.55,-0.63,-0.65,-0.67,-0.72,-0.79,-0.79,-0.79,-0.8,-0.8,-0.8,-0.82,-0.88,-0.89,-0.9]};
+const $=i=>document.getElementById(i),O="#e8694a",B="#3a5bd0",K="#17181c";
+const hex=c=>[1,3,5].map(i=>parseInt(c.substr(i,2),16));
+const ramp=(s,t)=>{t=Math.min(1,Math.max(0,t))*(s.length-1);const i=Math.min(s.length-2,Math.floor(t)),a=hex(s[i]),b=hex(s[i+1]);return "rgb("+a.map((v,k)=>Math.round(v+(b[k]-v)*(t-i)))+")"};
+const track=(p,col,tip)=>{const n=p.length,P=i=>p[(i+n)%n];return p.map((a,i)=>{const b=P(i+1),z=P(i-1),c=P(i+2);return '<path data-tip="'+tip(i)+'" fill="none" stroke-linecap="round" stroke-width="11" stroke="'+col(i)+'" d="M'+a[0]+" "+a[1]+"C"+[a[0]+(b[0]-z[0])/6,a[1]+(b[1]-z[1])/6,b[0]-(c[0]-a[0])/6,b[1]-(c[1]-a[1])/6,b[0],b[1]].map(v=>v.toFixed(1))+'"/>'}).join("")};
+$("maps").innerHTML=[["int","Interlagos","Tatuus Formula 4","Cured understeer","The front tyres locked and the car would not turn. We softened the front anti-roll bar from 30 to 23, opened the coast differential from 90 to 51 and moved the brake bias rearward."],["ass","TT Assen","Radical SR3","Made tyres last","We tested pressure, camber and toe, then built a race setup and a qualifying setup."],["sep","Sepang","Maserati MC12 GT1","Cured snap oversteer","We found the rear sinking under aero load and raised and stiffened it. Details below."],["ram","Road America","IER P13b","Final round","We built two setups, for a light and a heavy fuel load. Both beat the given car's best lap."]].map(m=>{const p=D[m[0]];return '<div class="map"><svg viewBox="-12 -12 424 424" role="img" aria-label="'+m[1]+' circuit coloured by speed">'+track(p,i=>ramp(["#6b4a14","#f0b13c","#fff0c2"],(p[i][2]-80)/180),i=>p[i][2]+" km/h")+"</svg><h3>"+m[1]+"</h3><p>"+m[2]+"</p><details><summary>"+m[3]+"</summary><p>"+m[4]+"</p></details></div>"}).join("");
+[["ra","ha"],["rb","hb"]].forEach(([e,k])=>$(e).innerHTML=track(D.sep,i=>ramp(["#ff8a66","#5a2c22"],(D[k][i]-45)/25),i=>"Rear ride height "+D[k][i]+" mm"));
+const t=(x,y,s,a)=>'<text x="'+x+'" y="'+y+'" '+(a||"")+">"+s+"</text>",M='text-anchor="middle"',BD='font-weight="700"',ln=(d,w)=>'<path d="'+d+'" stroke="'+K+'" fill="none" '+(w||'stroke-opacity=".18"')+"/>";
+const H=[["Given",O,130,52,[0,0,4,35,27,22,9,1,0,0,0]],["Ours",B,262,64,[0,0,0,0,8,19,26,22,17,6,0]]];
+$("hist").innerHTML=H.map(h=>t(0,h[2]-88,h[0],BD)+h[4].map((v,i)=>v?'<rect data-tip="'+(30+5*i)+"–"+(35+5*i)+" mm: "+v+'% of the lap" x="'+(21+47*i)+'" y="'+(h[2]-v*2.8)+'" width="45" height="'+v*2.8+'" rx="3" fill="'+h[1]+'"/>':"").join("")+ln("M0 "+h[2]+"H590")+ln("M"+(20+(h[3]-30)*9.4)+" "+h[2]+"v-106",'stroke-width="2" stroke-dasharray="5 4"')+t(28+(h[3]-30)*9.4,h[2]-94,h[3]+" mm",BD)).join("")+[30,40,50,60,70,80].map(v=>t(20+(v-30)*9.4,284,v,M)).join("")+t(590,284,"mm",'text-anchor="end"');
+const X=i=>40+i*13,Y=v=>30-v*210;
+$("delta").innerHTML=[0,-.25,-.5,-.75,-1].map(v=>ln("M40 "+Y(v)+"H"+(v<-.9?440:560))+t(32,Y(v)+5,v?v.toFixed(2):"0",'text-anchor="end"')).join("")+'<path fill="none" stroke="'+B+'" stroke-width="3" stroke-linejoin="round" d="M'+D.dl.map((v,i)=>X(i)+" "+Y(v)).join("L")+'"/>'+D.dl.map((v,i)=>'<circle data-tip="'+(i*.1355).toFixed(1)+" km: "+Math.abs(v).toFixed(2)+' s ahead" cx="'+X(i)+'" cy="'+Y(v)+'" r="9" fill="'+B+'" fill-opacity="'+(i==40?1:0)+'"/>').join("")+t(560,Y(-1)+5,"0.9 s ahead",'text-anchor="end" '+BD)+[0,1,2,3,4,5].map(k=>t(X(k/.1355),268,k,M)).join("")+t(300,292,"Distance, km. Seconds relative to the given setup.",M);
+const Z=v=>200+(v-115.5)*125,f=v=>"1:"+(v-60).toFixed(1);
+$("laps").innerHTML=[116,117,118].map(v=>ln("M"+Z(v)+" 16V244")+t(Z(v),268,"1:"+(v-60),M)).join("")+[["Given setup","40 L of fuel",O,[118,117.8]],["Ours, light","10 L of fuel",B,[116]],["Ours, heavy","75 L of fuel",B,[118,117,116.5]]].map((r,i)=>{const y=50+i*78,b=Math.min(...r[3]);return t(0,y-2,r[0],BD)+t(0,y+18,r[1])+r[3].map(v=>'<circle data-tip="'+r[0]+": "+f(v)+'" cx="'+Z(v)+'" cy="'+y+'" r="10" fill="'+r[2]+'" stroke="#fff" stroke-width="2"/>').join("")+t(Z(b),y-18,f(b),M+" "+BD)}).join("")+t(385,292,"Lap time",M);
+const G=v=>60+(v-.5)*1250,W=v=>20+(103-v)*85;
+$("tyre").innerHTML=[103,102,101].map(v=>ln("M60 "+W(v)+"H560")+t(50,W(v)+5,"1:"+(v-60),'text-anchor="end"')).join("")+[.5,.6,.7,.8,.9].map(v=>t(G(v),268,v.toFixed(1)+"%",M)).join("")+[["18 psi",101.95,.63],["19 psi",102.9,.59],["20 psi",102.15,.56],["21 psi",102.15,.72],["22 psi",102.85,.66],["23 psi",102.5,.63],["Toe test",102,.67],["Toe test",101.35,.66],["Toe test",101.3,.7],["Toe test",101.65,.68],["Toe test",101.95,.67],["Camber test",102.15,.65],["Race setup",101.2,.8],["Qualifying setup",100.5,.88]].map((r,i)=>'<circle data-tip="'+r[0]+": "+f(r[1])+", "+r[2].toFixed(2)+'% lost" cx="'+G(r[2])+'" cy="'+W(r[1])+'" r="'+(i>11?10:7)+'" fill="'+(i>12?O:i>11?B:"#7d8190")+'" stroke="#fff" stroke-width="2"/>').join("")+t(G(.8),W(101.2)-18,"Race",M+" "+BD)+t(G(.88)-16,W(100.5)+5,"Qualifying",'text-anchor="end" '+BD)+t(310,292,"Front-left grip lost in one lap. Faster laps are lower.",M);
+const tip=$("tip");
+document.querySelectorAll("[data-tip]").forEach(e=>{e.onpointerenter=()=>{tip.textContent=e.dataset.tip;tip.hidden=false;const r=e.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,r.left+r.width/2-tip.offsetWidth/2))+"px";tip.style.top=Math.max(8,r.top-tip.offsetHeight-8)+"px"};e.onpointerleave=()=>tip.hidden=true});
+const box=$("box");
+document.querySelectorAll(".ph").forEach(b=>{b.type="button";b.onclick=()=>{const m=b.querySelector("img"),i=box.firstChild;i.src=m.src;i.alt=m.alt;box.showModal()}});
+box.onclick=()=>box.close();
+}
 </script>
 </body>
 </html>
