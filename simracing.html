@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sim racing engineering - Mahtab Mahdi Nihal</title>
+<meta name="description" content="How Formula IUT diagnosed and fixed race-car setups from telemetry in the FSUK Sim Racing Series 2025–26 Engineering Challenge.">
+<meta property="og:title" content="Sim racing engineering, Formula IUT">
+<meta property="og:description" content="Diagnosing and fixing race-car setups from telemetry in the FSUK Engineering Challenge.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:#2540a0}
+body{margin:0;color:#fff;font:17px/1.6 Archivo,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+section,header,footer{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+header{background:#2540a0;padding-top:16px}
+.wrap{max-width:1240px;margin-inline:auto}
+.home{display:inline-block;padding:10px 0;font-weight:600;margin-bottom:clamp(28px,4vw,56px)}
+h1,h2{margin:0;font-stretch:125%;font-weight:800;letter-spacing:-.035em;line-height:1;text-wrap:balance}
+h1{font-size:clamp(38px,6.6vw,92px)}
+h2{font-size:clamp(32px,4.6vw,62px);margin-bottom:clamp(20px,3vw,36px)}
+h3{margin:0 0 6px;font-size:21px;font-stretch:112%;font-weight:650;line-height:1.25}
+p{margin:0;max-width:62ch}
+p+p{margin-top:14px}
+.lede{font-size:19px;line-height:1.5;margin:22px 0 32px}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;object-fit:cover}
+.frame{aspect-ratio:1046/520}
+.cad{aspect-ratio:993/783}
+figcaption{font-size:14px;line-height:1.45;margin-top:8px;max-width:70ch}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px;margin:36px 0 0}
+.nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:8px}
+.nums dd{margin:0;font-size:clamp(30px,3.9vw,52px);font-weight:800;font-stretch:125%;line-height:1;letter-spacing:-.04em;white-space:nowrap}
+.nums small{font-size:.38em;letter-spacing:0;font-weight:600;font-stretch:100%}
+.nums dt{font-size:15px;line-height:1.35;max-width:28ch}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px;align-items:start}
+.two+.two,.after{margin-top:clamp(32px,4vw,56px)}
+.scroll{overflow-x:auto;margin-top:26px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:12px 18px 12px 0;border-top:1.5px solid currentColor}
+th{font-weight:650}
+.plot{overflow:hidden;background:#fff;aspect-ratio:1066/690}
+.plot img{width:104.2%;max-width:none;margin-top:-.6%}
+.design{background:#5e2c8a}
+.sim{background:#e8694a;color:#17181c}
+.build{background:#f0b13c;color:#17181c}
+.res{background:#fff0c2;color:#17181c}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border:2px solid currentColor;font-weight:700;font-size:16px;text-decoration:none}
+.btn:hover{background:#17181c;border-color:#17181c;color:#fff}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{background:#fff;color:#17181c;padding:clamp(14px,2vw,26px);position:relative}
+.ch{display:block;width:100%;height:auto;overflow:visible;font:15px Archivo,Arial,sans-serif;fill:#17181c}
+.ch [data-tip]:hover,.ch [data-tip]:focus{opacity:.75;outline:none;stroke:#17181c;stroke-width:2}
+#tip{position:fixed;z-index:9;background:#17181c;color:#fff;padding:7px 11px;font-size:14px;line-height:1.3;pointer-events:none;max-width:240px}
+.meta{font-weight:650;margin-bottom:18px}
+.nums dd{white-space:normal}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="home" href="./">Back to portfolio</a>
+<h1>Sim racing engineering</h1>
+<p class="lede">In the FSUK Engineering Challenge, teams get a race car in a simulator, find what is wrong with it from the telemetry, and justify a better setup. I led the Formula IUT sim racing team and was its Lead Race Engineer. We were the first team from Bangladesh to compete.</p>
+<dl class="nums">
+<div><dt>In the final round of the Engineering Challenge, 2025–26</dt><dd>9th</dd></div>
+<div><dt>Cars worked on, from Formula 4 to GT1</dt><dd>4</dd></div>
+<div><dt>Extra rear ride height above 200 km/h after our Maserati fix</dt><dd>9 <small>mm</small></dd></div>
+<div><dt>Best lap gained in our final-round tests on a heavier fuel load</dt><dd>1.3 <small>s</small></dd></div>
+</dl>
+</div></header>
+
+<section class="design"><div class="wrap">
+<h2>The car that went weightless</h2>
+<p class="meta">Round 4: Maserati MC12 GT1, Sepang</p>
+<div class="two">
+<div><h3>The problem</h3>
+<p>The car snapped into oversteer in Sepang's fast corners. Its rear springs had been softened and the front wing set to maximum.</p>
+<p>The telemetry showed the rear sinking under aero load at speed, then losing downforce suddenly as it rose again.</p>
+<h3 style="margin-top:28px">The fix</h3>
+<p>We stiffened and raised the rear, lowered the front and took most of the front wing off. The rear now rides higher, and the two laps we compared went from 2:07.3 to 2:06.4.</p>
+<div class="scroll"><table><thead><tr><th>Setting</th><th>Given</th><th>Ours</th></tr></thead><tbody><tr><td>Front / rear wing</td><td>7 / 8</td><td>2 / 8</td></tr><tr><td>Front / rear wheel rate</td><td>130 / 90</td><td>140 / 125</td></tr><tr><td>Front / rear height setting</td><td>170 / 100</td><td>150 / 130</td></tr></tbody></table></div></div>
+<figure><div class="card"><svg class="ch" viewBox="0 0 600 400" role="img" aria-label="Two histograms of rear ride height over one Sepang lap. The original setup centres on 52 mm, ours on 64 mm."><text x="20" y="25" font-weight="700">Original setup</text><rect tabindex="0" data-tip="Original setup: 30–35 mm, 0% of the lap" x="21.0" y="168.8" width="45.1" height="1.2" rx="3" fill="#e8694a"/><rect tabindex="0" data-tip="Original setup: 35–40 mm, 0% of the lap" x="68.1" y="168.8" width="45.1" height="1.2" rx="3" fill="#e8694a"/><rect tabindex="0" data-tip="Original setup: 40–45 mm, 4% of the lap" x="115.2" y="158.2" width="45.1" height="11.8" rx="3" fill="#e8694a"/><rect tabindex="0" data-tip="Original setup: 45–50 mm, 35% of the lap" x="162.2" y="64.1" width="45.1" height="105.9" rx="3" fill="#e8694a"/><rect tabindex="0" data-tip="Original setup: 50–55 mm, 27% of the lap" x="209.3" y="87.6" width="45.1" height="82.4" rx="3" fill="#e8694a"/><rect tabindex="0" data-tip="Original setup: 55–60 mm, 22% of the lap" x="256.4" y="104.1" width="45.1" height="65.9" rx="3" fill="#e8694a"/><rect tabindex="0" data-tip="Original setup: 60–65 mm, 9% of the lap" x="303.5" y="144.1" width="45.1" height="25.9" rx="3" fill="#e8694a"/><rect tabindex="0" data-tip="Original setup: 65–70 mm, 1% of the lap" x="350.6" y="166.5" width="45.1" height="3.5" rx="3" fill="#e8694a"/><rect tabindex="0" data-tip="Original setup: 75–80 mm, 0% of the lap" x="444.8" y="168.8" width="45.1" height="1.2" rx="3" fill="#e8694a"/><rect tabindex="0" data-tip="Original setup: 80–85 mm, 0% of the lap" x="491.8" y="168.8" width="45.1" height="1.2" rx="3" fill="#e8694a"/><path d="M20 170H585" stroke="#17181c" stroke-opacity=".35"/><path d="M224.3 170V38" stroke="#17181c" stroke-width="2" stroke-dasharray="5 4"/><text x="232.3" y="46">median 52 mm</text><text x="20" y="205" font-weight="700">Our setup</text><rect tabindex="0" data-tip="Our setup: 35–40 mm, 0% of the lap" x="68.1" y="348.8" width="45.1" height="1.2" rx="3" fill="#3a5bd0"/><rect tabindex="0" data-tip="Our setup: 40–45 mm, 0% of the lap" x="115.2" y="348.8" width="45.1" height="1.2" rx="3" fill="#3a5bd0"/><rect tabindex="0" data-tip="Our setup: 50–55 mm, 8% of the lap" x="209.3" y="325.1" width="45.1" height="24.9" rx="3" fill="#3a5bd0"/><rect tabindex="0" data-tip="Our setup: 55–60 mm, 19% of the lap" x="256.4" y="293.1" width="45.1" height="56.9" rx="3" fill="#3a5bd0"/><rect tabindex="0" data-tip="Our setup: 60–65 mm, 26% of the lap" x="303.5" y="270.6" width="45.1" height="79.4" rx="3" fill="#3a5bd0"/><rect tabindex="0" data-tip="Our setup: 65–70 mm, 22% of the lap" x="350.6" y="284.8" width="45.1" height="65.2" rx="3" fill="#3a5bd0"/><rect tabindex="0" data-tip="Our setup: 70–75 mm, 17% of the lap" x="397.7" y="297.8" width="45.1" height="52.2" rx="3" fill="#3a5bd0"/><rect tabindex="0" data-tip="Our setup: 75–80 mm, 6% of the lap" x="444.8" y="332.2" width="45.1" height="17.8" rx="3" fill="#3a5bd0"/><rect tabindex="0" data-tip="Our setup: 80–85 mm, 0% of the lap" x="491.8" y="348.8" width="45.1" height="1.2" rx="3" fill="#3a5bd0"/><path d="M20 350H585" stroke="#17181c" stroke-opacity=".35"/><path d="M341.1 350V218" stroke="#17181c" stroke-width="2" stroke-dasharray="5 4"/><text x="349.1" y="226">median 64 mm</text><text x="20.0" y="372" text-anchor="middle">30</text><text x="114.2" y="372" text-anchor="middle">40</text><text x="208.3" y="372" text-anchor="middle">50</text><text x="302.5" y="372" text-anchor="middle">60</text><text x="396.7" y="372" text-anchor="middle">70</text><text x="490.8" y="372" text-anchor="middle">80</text><text x="585.0" y="372" text-anchor="middle">90</text><text x="302.5" y="394" text-anchor="middle">Rear ride height, mm</text></svg></div><figcaption>Share of one lap spent at each rear ride height, average of left and right. From our MoTeC logs.</figcaption></figure>
+</div>
+</div></section>
+
+<section class="sim"><div class="wrap">
+<h2>The final round</h2>
+<p class="meta">IER P13b, Road America</p>
+<div class="two">
+<figure><div class="card"><svg class="ch" viewBox="0 0 600 270" role="img" aria-label="Flying lap times at Road America for three setups. Best laps: original 1:57.8, ours on low fuel 1:56.0, ours on heavy fuel 1:56.5."><path d="M215.0 14V214" stroke="#17181c" stroke-opacity=".16"/><text x="215.0" y="236" text-anchor="middle">1:55</text><path d="M305.0 14V214" stroke="#17181c" stroke-opacity=".16"/><text x="305.0" y="236" text-anchor="middle">1:56</text><path d="M395.0 14V214" stroke="#17181c" stroke-opacity=".16"/><text x="395.0" y="236" text-anchor="middle">1:57</text><path d="M485.0 14V214" stroke="#17181c" stroke-opacity=".16"/><text x="485.0" y="236" text-anchor="middle">1:58</text><path d="M575.0 14V214" stroke="#17181c" stroke-opacity=".16"/><text x="575.0" y="236" text-anchor="middle">1:59</text><text x="0" y="44" font-weight="700">Original setup</text><text x="0" y="63">40 L at the start</text><circle tabindex="0" data-tip="Original setup: 1:58.0, 2 laps" cx="485.0" cy="46" r="8" fill="#e8694a" stroke="#fff" stroke-width="2"/><circle tabindex="0" data-tip="Original setup: 1:57.8" cx="467.0" cy="46" r="8" fill="#e8694a" stroke="#fff" stroke-width="2"/><text x="453.0" y="51" text-anchor="end" font-weight="700">1:57.8</text><text x="0" y="112" font-weight="700">Our setup, low fuel</text><text x="0" y="131">10 L at the start</text><circle tabindex="0" data-tip="Our setup, low fuel: 1:56.0, 2 laps" cx="305.0" cy="114" r="8" fill="#3a5bd0" stroke="#fff" stroke-width="2"/><text x="291.0" y="119" text-anchor="end" font-weight="700">1:56.0</text><text x="0" y="180" font-weight="700">Our setup, heavy fuel</text><text x="0" y="199">75 L at the start</text><circle tabindex="0" data-tip="Our setup, heavy fuel: 1:58.0" cx="485.0" cy="182" r="8" fill="#3a5bd0" stroke="#fff" stroke-width="2"/><circle tabindex="0" data-tip="Our setup, heavy fuel: 1:57.0" cx="395.0" cy="182" r="8" fill="#3a5bd0" stroke="#fff" stroke-width="2"/><circle tabindex="0" data-tip="Our setup, heavy fuel: 1:56.5" cx="350.0" cy="182" r="8" fill="#3a5bd0" stroke="#fff" stroke-width="2"/><text x="336.0" y="187" text-anchor="end" font-weight="700">1:56.5</text><text x="395" y="262" text-anchor="middle">Lap time, minutes</text></svg></div><figcaption>Full flying laps only. Times are read from logs sampled at 2 to 5 Hz, so each is good to about half a second.</figcaption></figure>
+<div><h3>Two setups, two fuel loads</h3>
+<p>We built one setup for a light car and one for a heavy car, then compared tyre pressures, balance and tyre wear against the original.</p>
+<p>The low-fuel time is helped by a lighter car. The heavy-fuel run is the stronger result: it started with 35 litres more than the original and its best lap was still 1.3 seconds quicker.</p></div>
+</div>
+</div></section>
+
+<section class="build"><div class="wrap">
+<h2>Earlier rounds</h2>
+<div class="two">
+<div><h3>Round 2: curing understeer</h3>
+<p class="meta">Tatuus Formula 4 car, Interlagos</p>
+<p>The front tyres locked under braking and the car would not rotate. We compared the steering angle the corner needed with what the driver used, then freed the car with a softer front anti-roll bar, an open coast differential and more rear brake bias.</p>
+<div class="scroll"><table><thead><tr><th>Setting</th><th>Given</th><th>Ours</th></tr></thead><tbody><tr><td>Front / rear anti-roll bar</td><td>30 / 0</td><td>23 / 2</td></tr><tr><td>Differential, coast</td><td>90</td><td>51</td></tr><tr><td>Differential, power</td><td>10</td><td>10</td></tr></tbody></table></div></div>
+<div><h3>Round 3: making tyres last</h3>
+<p class="meta">Radical SR3, TT Assen</p>
+<p>With tyres wearing at five times the normal rate, we tested pressures, camber and toe. We used the results to set a race setup and a qualifying setup.</p>
+<div class="scroll"><table><thead><tr><th>One logged lap</th><th>Race</th><th>Qualifying</th></tr></thead><tbody><tr><td>Lap time</td><td>1:41.2</td><td>1:40.5</td></tr><tr><td>Front-left grip lost in that lap</td><td>0.80%</td><td>0.88%</td></tr></tbody></table></div></div>
+</div>
+</div></section>
+
+<section class="res"><div class="wrap">
+<h2>My part and the team</h2>
+<div class="two">
+<div><h3>What I did</h3>
+<p>I led the team, oversaw the race engineering, processed the Engineering Challenge data and helped set race strategy.</p>
+<p>Tools: MoTeC, MATLAB and Excel.</p></div>
+<div><h3>Team</h3>
+<p>Drivers: Tamim Mahrush and Mahriz Hossain.<br>Lead Performance Engineer: Jamee.<br>Engineer: Rakin Abrar.<br>With thanks to Fatin and Nazmus Towaha.</p></div>
+</div>
+<div class="go">
+<!-- LINKEDIN POST: put the address in href and remove these comment marks
+<a class="btn" href="">Read my LinkedIn post</a>
+-->
+<a class="btn" href="./">Back to portfolio</a></div>
+</div></section>
+<div id="tip" role="status" hidden></div>
+<script>
+const tip=document.getElementById("tip");
+document.querySelectorAll("[data-tip]").forEach(e=>{const show=()=>{tip.textContent=e.dataset.tip;tip.hidden=false;const r=e.getBoundingClientRect(),w=tip.offsetWidth;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+"px";tip.style.top=Math.max(8,r.top-tip.offsetHeight-8)+"px"},hide=()=>tip.hidden=true;
+e.addEventListener("pointerenter",show);e.addEventListener("focus",show);e.addEventListener("pointerleave",hide);e.addEventListener("blur",hide)});
+addEventListener("scroll",()=>tip.hidden=true,{passive:true});
+</script>
+</body>
+</html>
